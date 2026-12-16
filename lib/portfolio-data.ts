@@ -31,7 +31,7 @@ export const aboutParagraphs = [
 ]
 
 export const stats = [
-  { num: '22', label: 'Years Old' },
+  { num: '23', label: 'Years Old' },
   { num: '2022-2026', label: 'IT Graduate' },
   { num: 'CDO', label: 'Philippines' },
 ]
