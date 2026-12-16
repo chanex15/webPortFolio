@@ -5,7 +5,7 @@ export const profile = {
   lastName: 'Amantiad',
   role: 'Developer & Designer',
   location: 'Cagayan de Oro City, Philippines',
-  age: 22,
+  age: 23,
   gradYear: '2025-2026',
   school: 'USTP — Southern Philippines',
   goal: 'Web dev & IT support',
