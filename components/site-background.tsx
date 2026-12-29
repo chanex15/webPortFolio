@@ -90,8 +90,18 @@ function useIsCompactScreen() {
 
 export function SiteBackground() {
   const [mounted, setMounted] = useState(false)
+  const [webglAvailable, setWebglAvailable] = useState(false)
   const isCompact = useIsCompactScreen()
-  useEffect(() => setMounted(true), [])
+
+  useEffect(() => {
+    const canvas = document.createElement('canvas')
+    try {
+      setWebglAvailable(Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl')))
+    } catch {
+      setWebglAvailable(false)
+    }
+    setMounted(true)
+  }, [])
 
   return (
     <div className="fixed inset-0 z-0" aria-hidden="true">
@@ -143,8 +153,8 @@ export function SiteBackground() {
         />
       </div>
 
-      {/* 3D star particle field */}
-      {mounted && (
+      {/* Animated 3D stars where WebGL is available; use a CSS field otherwise. */}
+      {mounted && webglAvailable ? (
         <Canvas
           camera={{ position: [0, 0, 2.4], fov: 60 }}
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
@@ -153,7 +163,20 @@ export function SiteBackground() {
           <StarField count={isCompact ? 900 : 2200} />
           <BlueStarField count={isCompact ? 450 : 1200} />
         </Canvas>
-      )}
+      ) : mounted ? (
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage: [
+              'radial-gradient(1px 1px at 20px 30px, rgba(220,235,255,.85) 99%, transparent)',
+              'radial-gradient(1px 1px at 80px 70px, rgba(220,235,255,.55) 99%, transparent)',
+              'radial-gradient(1.5px 1.5px at 130px 20px, rgba(220,235,255,.7) 99%, transparent)',
+              'radial-gradient(1px 1px at 170px 110px, rgba(220,235,255,.5) 99%, transparent)',
+            ].join(', '),
+            backgroundSize: '200px 140px',
+          }}
+        />
+      ) : null}
 
       {/* vignette */}
       <div
