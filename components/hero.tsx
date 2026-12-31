@@ -57,7 +57,6 @@ export function Hero() {
 
       <div className="relative px-4 pb-10 sm:px-6 sm:pb-12 md:px-12">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-8 h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
           <div className="flex flex-col items-center gap-8 md:flex-row md:items-end md:justify-between md:gap-10">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
