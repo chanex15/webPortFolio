@@ -81,34 +81,6 @@ export const viewport = {
   initialScale: 1,
 }
 
-const personJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: profile.name,
-  url: siteUrl,
-  image: `${siteUrl}${profile.heroImage}`,
-  jobTitle: 'Full-Stack Web Developer',
-  email: `mailto:${profile.emailUser}@${profile.emailDomain}`,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Cagayan de Oro',
-    addressCountry: 'PH',
-  },
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'University of Science and Technology of Southern Philippines (USTP)',
-  },
-  sameAs: [profile.github, profile.linkedin, profile.facebook],
-  knowsAbout: [
-    'Web Development',
-    'Next.js',
-    'TypeScript',
-    'React',
-    'UI/UX Design',
-    'Cybersecurity',
-  ],
-}
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -120,10 +92,6 @@ export default function RootLayout({
       className={`${playfair.variable} ${dmSans.variable} ${dmMono.variable} bg-background`}
     >
       <body className="font-sans antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
         <CustomCursor />
         <SiteBackground />
         <div className="noise-overlay" aria-hidden="true" />

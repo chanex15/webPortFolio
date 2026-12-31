@@ -14,10 +14,11 @@ const tabs: { id: Filter; label: string }[] = [
   { id: 'system-admin', label: 'System & Admin' },
 ]
 
-const emptyCopy: Record<Exclude<Filter, 'all'>, string> = {
-  'pure-code': 'Hand-coded builds are on the way — check back soon.',
-  wordpress: 'WordPress projects are coming soon.',
-  'system-admin': 'Systems and admin tools are coming soon.',
+const emptyCopy: Record<Filter, string> = {
+  all: 'Projects will appear here when they are ready to share.',
+  'pure-code': 'Hand-coded projects will appear here when they are ready to share.',
+  wordpress: 'WordPress projects will appear here when they are ready to share.',
+  'system-admin': 'Systems and admin tools will appear here when they are ready to share.',
 }
 
 export function ProjectsExplorer({ projects }: { projects: Project[] }) {
@@ -97,7 +98,7 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
             {tabs.find((t) => t.id === active)?.label}
           </p>
           <p className="mx-auto mt-3 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground">
-            {active !== 'all' ? emptyCopy[active] : ''}
+            {emptyCopy[active]}
           </p>
         </div>
       )}

@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og'
-import { profile } from '@/lib/portfolio-data'
 
-export const alt = 'Christian Paul Amantiad — Full-Stack Web Developer'
+export const alt = 'Portfolio'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -22,64 +21,24 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: 999,
-              background: '#00ffc8',
-              boxShadow: '0 0 24px #00ffc8',
-              display: 'flex',
-            }}
-          />
-          <div
-            style={{
-              display: 'flex',
-              fontSize: 22,
-              letterSpacing: 10,
-              textTransform: 'uppercase',
-              color: '#00ffc8',
-            }}
-          >
+          <div style={{ width: 14, height: 14, borderRadius: 999, background: '#00ffc8', display: 'flex' }} />
+          <div style={{ display: 'flex', fontSize: 22, letterSpacing: 10, textTransform: 'uppercase', color: '#00ffc8' }}>
             Portfolio
           </div>
         </div>
-
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div
-            style={{
-              display: 'flex',
-              fontSize: 76,
-              fontWeight: 700,
-              lineHeight: 1.05,
-              color: '#e8eeff',
-            }}
-          >
-            Christian Paul Amantiad
+          <div style={{ display: 'flex', fontSize: 76, fontWeight: 700, lineHeight: 1.05, color: '#e8eeff' }}>
+            A portfolio in progress
           </div>
           <div style={{ display: 'flex', fontSize: 34, color: '#00ffc8' }}>
-            Full-Stack Web Developer
+            Work, story, and contact details
           </div>
           <div style={{ display: 'flex', fontSize: 26, color: 'rgba(180,200,255,0.65)', maxWidth: 900 }}>
-            Fast, secure, user-centered web applications — designed, developed,
-            and shipped to production.
+            A personal space ready for projects and details when they are ready to share.
           </div>
         </div>
-
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            fontSize: 22,
-            color: 'rgba(180,200,255,0.55)',
-          }}
-        >
-          <div style={{ display: 'flex' }}>whoiszircon.vercel.app</div>
-          <div style={{ display: 'flex', gap: 10, color: '#00ffc8' }}>
-            {profile.location.split(',')[0]} · {profile.githubHandle}
-          </div>
-          <div style={{ display: 'flex' }}>​</div>
+        <div style={{ display: 'flex', fontSize: 22, color: 'rgba(180,200,255,0.55)' }}>
+          Add your work in the CMS
         </div>
       </div>
     ),

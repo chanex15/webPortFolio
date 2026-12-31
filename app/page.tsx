@@ -4,7 +4,7 @@ import { Footer } from '@/components/footer'
 import { ProjectCard } from '@/components/project-card'
 import { SectionHeading } from '@/components/section-heading'
 import { Reveal } from '@/components/reveal'
-import { projects } from '@/lib/portfolio-data'
+import { getPublishedProjects } from '@/lib/cms'
 import { ArrowRight, User, FolderGit2, Briefcase } from 'lucide-react'
 
 const quickLinks = [
@@ -28,27 +28,29 @@ const quickLinks = [
   },
 ]
 
-export default function HomePage() {
+export default async function HomePage() {
+  const projects = await getPublishedProjects()
+
   return (
     <>
       <Hero />
 
-      {/* Featured projects teaser */}
       <section className="px-4 py-20 sm:px-6 sm:py-24 md:px-12">
         <div className="mx-auto max-w-7xl">
           <Reveal>
-            <SectionHeading
-              center
-              eyebrow="Portfolio"
-              title="Featured"
-              highlight="projects"
-            />
+            <SectionHeading center eyebrow="Portfolio" title="Featured" highlight="projects" />
           </Reveal>
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.slice(0, 3).map((p, i) => (
-              <ProjectCard key={p.name} project={p} index={i} />
-            ))}
-          </div>
+          {projects.length ? (
+            <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {projects.slice(0, 3).map((project, index) => (
+                <ProjectCard key={project.name} project={project} index={index} />
+              ))}
+            </div>
+          ) : (
+            <p className="mt-8 text-center text-sm leading-relaxed text-muted-foreground">
+              Projects will appear here when they&apos;re ready to share.
+            </p>
+          )}
           <Reveal className="mt-12 flex justify-center">
             <Link
               href="/projects"
@@ -61,15 +63,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Quick navigation */}
       <section className="px-4 py-20 sm:px-6 sm:py-24 md:px-12">
         <div className="mx-auto max-w-7xl">
           <Reveal>
             <SectionHeading center eyebrow="Explore" title="Explore my" highlight="portfolio" />
           </Reveal>
           <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {quickLinks.map((link, i) => (
-              <Reveal key={link.href} delay={i * 0.1}>
+            {quickLinks.map((link, index) => (
+              <Reveal key={link.href} delay={index * 0.1}>
                 <Link
                   href={link.href}
                   className="group flex h-full flex-col rounded-2xl glass p-8 transition-all hover:-translate-y-1 hover:border-aurora/30"

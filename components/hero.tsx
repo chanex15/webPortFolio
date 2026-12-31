@@ -1,65 +1,13 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { useRef, useState } from 'react'
 import { profile, roleTags } from '@/lib/portfolio-data'
 import { ArrowRight, Mail } from 'lucide-react'
-
-function TiltCard() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [transform, setTransform] = useState('')
-
-  const onMove = (e: React.MouseEvent) => {
-    const el = ref.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const px = (e.clientX - rect.left) / rect.width - 0.5
-    const py = (e.clientY - rect.top) / rect.height - 0.5
-    setTransform(
-      `perspective(900px) rotateY(${px * 16}deg) rotateX(${-py * 16}deg) scale(1.04)`,
-    )
-  }
-
-  return (
-    <div
-      ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={() => setTransform('')}
-      className="relative flex flex-col items-center"
-      style={{ transform, transition: 'transform 0.25s ease-out' }}
-    >
-      {/* spinning conic ring */}
-      <div className="relative h-40 w-40 sm:h-52 sm:w-52 md:h-64 md:w-64">
-        <div
-          className="absolute -inset-2 rounded-full opacity-70"
-          style={{
-            background:
-              'conic-gradient(#00ffc8 0%, #00b4ff 30%, #7b5ea7 60%, #ff6b9d 80%, #00ffc8 100%)',
-            animation: 'spinRing 8s linear infinite',
-          }}
-        />
-        <div className="absolute -inset-1 rounded-full bg-background" />
-        <div className="absolute inset-0 overflow-hidden rounded-full border-2 border-aurora/20 shadow-[0_20px_60px_rgba(0,0,0,0.8),0_0_80px_rgba(0,255,200,0.12)]">
-          <Image
-            src={profile.heroImage || '/placeholder.svg'}
-            alt={profile.name}
-            fill
-            priority
-            sizes="(max-width: 640px) 160px, (max-width: 768px) 208px, 256px"
-            className="object-cover object-top"
-          />
-        </div>
-      </div>
-    </div>
-  )
-}
 
 export function Hero() {
   return (
     <section className="relative flex min-h-svh flex-col justify-end overflow-hidden">
-      {/* Welcome zone */}
       <div className="flex flex-1 flex-col items-center justify-center px-6 pb-8 pt-32 text-center">
         <motion.div
           initial={{ opacity: 0, y: -16 }}
@@ -72,15 +20,14 @@ export function Hero() {
           <span className="hidden h-px w-8 bg-gradient-to-l from-transparent to-aurora sm:block" />
         </motion.div>
 
-         <motion.h1
-  initial={{ opacity: 0, y: -20 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 1, delay: 0.4 }}
-  className="max-w-3xl px-2 text-balance font-serif text-[1.65rem] font-normal leading-tight text-[rgba(220,235,255,0.78)] sm:text-5xl lg:text-6xl"
->
-  I let my{' '}
-  <span className="text-gradient-animate font-bold">work do the talking.</span>
-</motion.h1>
+        <motion.h1
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.4 }}
+          className="max-w-3xl px-2 text-balance font-serif text-[1.65rem] font-normal leading-tight text-[rgba(220,235,255,0.78)] sm:text-5xl lg:text-6xl"
+        >
+          I let my <span className="text-gradient-animate font-bold">work do the talking.</span>
+        </motion.h1>
 
         <motion.p
           initial={{ opacity: 0 }}
@@ -104,58 +51,45 @@ export function Hero() {
             className="h-1.5 w-1.5 rounded-full bg-aurora shadow-[0_0_8px_#00ffc8]"
             style={{ animation: 'pulseDot 2s ease-in-out infinite' }}
           />
-          A collection of websites &amp; projects I built
+          A portfolio, ready for its first projects
         </motion.div>
       </div>
 
-      {/* Bottom strip */}
       <div className="relative px-4 pb-10 sm:px-6 sm:pb-12 md:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
           <div className="flex flex-col items-center gap-8 md:flex-row md:items-end md:justify-between md:gap-10">
-            {/* Name */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1 }}
-              className="order-2 flex-1 text-center md:order-1 md:text-left"
+              className="flex-1 text-center md:text-left"
             >
               <div className="mb-2 font-mono text-[0.7rem] uppercase tracking-[0.4em] text-muted-foreground">
                 {profile.role}
               </div>
               <div className="font-serif text-2xl font-bold leading-none text-foreground sm:text-3xl">
-                Christian <em className="font-normal not-italic text-gradient">Paul</em>
+                {profile.firstName} <em className="font-normal not-italic text-gradient">{profile.middleName}</em>
                 <br />
-                Amantiad
+                {profile.lastName}
               </div>
               <div className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
-                {roleTags.map((t) => (
+                {roleTags.map((tag) => (
                   <span
-                    key={t}
+                    key={tag}
                     className="rounded-full border border-border bg-white/[0.025] px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-aurora/35 hover:text-aurora"
                   >
-                    {t}
+                    {tag}
                   </span>
                 ))}
               </div>
             </motion.div>
 
-            {/* Photo */}
-            <motion.div
-              initial={{ opacity: 0, y: 60, scale: 0.92 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 1.2, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="order-1 flex-shrink-0 md:order-2"
-            >
-              <TiltCard />
-            </motion.div>
-
-            {/* CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.2 }}
-              className="order-3 flex flex-1 flex-col items-center gap-3 md:items-end"
+              className="flex flex-col items-center gap-3 md:items-end"
             >
               <Link
                 href="/projects"
