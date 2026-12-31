@@ -209,6 +209,59 @@
   0%, 100% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(30px, -20px) scale(1.1); }
 }
+@keyframes cloudDrift {
+  0%, 100% { transform: translate3d(-2%, 0, 0); }
+  50% { transform: translate3d(2%, -1.5%, 0); }
+}
+.cloud-sky {
+  background: linear-gradient(180deg, #070d22 0%, #101d37 48%, #1a2943 100%);
+}
+.cloud-haze {
+  position: absolute;
+  width: 80vw;
+  height: 42vh;
+  border-radius: 50%;
+  filter: blur(64px);
+  opacity: 0.56;
+  animation: cloudDrift 30s ease-in-out infinite;
+}
+.cloud-haze-one {
+  top: 4%;
+  left: -20%;
+  background: radial-gradient(ellipse, rgba(178, 205, 236, 0.36), transparent 68%);
+}
+.cloud-haze-two {
+  right: -24%;
+  bottom: 8%;
+  background: radial-gradient(ellipse, rgba(125, 162, 204, 0.3), transparent 70%);
+  animation-delay: -14s;
+}
+.cloud-bank {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  height: 46vh;
+  opacity: 0.66;
+  background:
+    radial-gradient(ellipse 14% 45% at 13% 78%, rgba(183, 204, 230, 0.42) 0 55%, transparent 100%),
+    radial-gradient(ellipse 18% 58% at 28% 70%, rgba(190, 211, 235, 0.34) 0 55%, transparent 100%),
+    radial-gradient(ellipse 15% 44% at 45% 82%, rgba(160, 186, 216, 0.34) 0 55%, transparent 100%),
+    radial-gradient(ellipse 19% 60% at 63% 72%, rgba(180, 203, 230, 0.3) 0 55%, transparent 100%),
+    radial-gradient(ellipse 17% 50% at 82% 78%, rgba(154, 180, 211, 0.35) 0 55%, transparent 100%),
+    linear-gradient(180deg, transparent 46%, rgba(135, 163, 197, 0.2) 100%);
+  filter: blur(20px);
+  animation: cloudDrift 38s ease-in-out infinite;
+}
+.cloud-bank-high {
+  top: 8%;
+  transform: scale(0.85);
+}
+.cloud-bank-low {
+  bottom: -18%;
+  opacity: 0.52;
+  transform: scale(1.18) rotate(180deg);
+  animation-delay: -19s;
+}
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
