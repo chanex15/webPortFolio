@@ -143,7 +143,48 @@
   --border: #ffffff70;
   text-shadow: 0 1px 6px #221331c9;
 }
-header > [inert] { border-top-width: 0; }
+.mobile-menu[inert] { visibility: hidden; }
+.project-preview:focus-visible > div { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .project-preview:hover > div { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu {
+    transition: transform .22s ease-out, opacity .18s ease-out, visibility 0s;
+  }
+  .mobile-menu[inert] {
+    transform: translateY(-10px);
+    transition-delay: 0s, 0s, .22s;
+  }
+  .project-preview > div { transition: opacity .2s ease-out; }
+  .project-preview > div > span {
+    transform: translateY(9px);
+    transition: transform .24s ease-out;
+  }
+  .project-preview:focus-visible > div > span { transform: none; }
+  .project-filters button, .hero-actions a, form button {
+    transition-property: transform, translate, color, background-color, border-color;
+    transition-duration: .16s;
+  }
+  :is(.project-filters button, .hero-actions a, form button):active {
+    transform: scale(.96);
+  }
+  .project-filters button[aria-pressed="true"] > span {
+    animation: count-in .24s ease-out;
+  }
+}
+@keyframes count-in {
+  from { transform: scale(.78); opacity: .5; }
+  to { transform: scale(1); opacity: 1; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-preview > img { transition: transform .36s ease-out; }
+  .project-preview:hover > img { transform: scale(1.035); }
+  .project-preview:hover > div > span { transform: none; }
+  nav li a:hover > span, nav li a:focus-visible > span { scale: 1 1; }
+  .hero-actions a + a svg { transition: transform .22s ease-out; }
+  .hero-actions a + a:hover svg { transform: translateY(-2px) rotate(-12deg); }
+}
 [data-theme="light"] header nav > a > span:first-child { filter: hue-rotate(45deg); }
 [data-theme="light"] header.border-transparent .theme-switch { --aurora1: #733322; }
 [data-theme="light"] .hero-intro {
@@ -310,12 +351,20 @@ header > [inert] { border-top-width: 0; }
   mix-blend-mode: normal;
   animation: none;
 }
+@property --sky-horizon {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 122%;
+}
 ::view-transition-new(root) {
-  animation: sky-reveal .75s cubic-bezier(.55,0,.2,1) both;
+  animation: sky-reveal 2s cubic-bezier(.35,.05,.2,1) both;
+  mask-image: radial-gradient(circle farthest-corner at var(--switch-x) var(--switch-y),
+    black calc(var(--sky-horizon) - 22%), transparent var(--sky-horizon));
 }
 @keyframes sky-reveal {
-  from { clip-path: circle(0 at var(--switch-x) var(--switch-y)); }
-  to { clip-path: circle(145vmax at var(--switch-x) var(--switch-y)); }
+  from { --sky-horizon: 0%; opacity: 0; }
+  18% { opacity: 1; }
+  to { --sky-horizon: 122%; opacity: 1; }
 }
 
 /* Both themes use the same layout so the text stays put during a switch. */

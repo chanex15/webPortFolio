@@ -133,28 +133,9 @@
   background: linear-gradient(var(--aurora1), var(--aurora4));
   border-radius: 10px;
 }
-/* Hide page scrollbar until the pointer is over the page (desktop) */
-@media (pointer: fine) {
-  html {
-    scrollbar-width: thin;
-    scrollbar-color: transparent transparent;
-  }
-  html:hover {
-    scrollbar-color: var(--scroll-thumb) var(--c1);
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: transparent;
-  }
-  html:hover::-webkit-scrollbar-track {
-    background: var(--c1);
-  }
-  html:hover::-webkit-scrollbar-thumb {
-    background: linear-gradient(var(--aurora1), var(--aurora4));
-  }
-}
+/* Keep native scrolling while hiding the viewport scrollbar. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 /* ── Slim scrollbar (inline scroll areas) — hidden until hover ── */
 .scrollbar-slim {
   scrollbar-width: thin;

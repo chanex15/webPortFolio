@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { ThemeSwitch } from './theme'
@@ -15,6 +15,30 @@ const links = [
   { href: '/experience', label: 'Experience' },
   { href: '/contact', label: 'Contact' },
 ]
+
+export function PageContent({ children }: { children: ReactNode }) {
+  const pathname = usePathname()
+  const previous = useRef(pathname)
+  const main = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    const from = links.findIndex(link => link.href === previous.current)
+    const to = links.findIndex(link => link.href === pathname)
+    previous.current = pathname
+    if (from === to || from < 0 || to < 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    // Follow the menu order while the sky and navigation stay anchored.
+    const offset = Math.sign(to - from) * Math.min(56, window.innerWidth * .075)
+    const entrance = main.current?.animate?.([
+      { opacity: 0, transform: `translate3d(${offset}px, 12px, 0)` },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 480, easing: 'cubic-bezier(.2,.75,.25,1)' })
+    return () => entrance?.cancel()
+  }, [pathname])
+
+  return <main ref={main} className="relative z-10">{children}</main>
+}
+
 export function Navbar() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
@@ -78,8 +102,8 @@ export function Navbar() {
                   {l.label}
                   <span
                     className={cn(
-                      'absolute -bottom-1.5 left-0 h-px bg-gradient-to-r from-aurora to-aurora-blue transition-all duration-300',
-                      active ? 'w-full' : 'w-0',
+                      'absolute -bottom-1.5 left-0 h-px w-full origin-left bg-gradient-to-r from-aurora to-aurora-blue motion-safe:transition-transform duration-300',
+                      active ? 'scale-x-100' : 'scale-x-0',
                     )}
                   />
                 </Link>
@@ -103,8 +127,8 @@ export function Navbar() {
       <div
         inert={!open}
         className={cn(
-          'overflow-hidden border-t border-border bg-[var(--nav-surface)] backdrop-blur-2xl transition-[max-height] duration-400 min-[960px]:hidden',
-          open ? 'max-h-[420px]' : 'max-h-0 border-t-transparent',
+          'mobile-menu absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-border bg-[var(--nav-surface)] min-[960px]:hidden',
+          open ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
       >
         <ul className="flex flex-col gap-1 px-6 py-4">

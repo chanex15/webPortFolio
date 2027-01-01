@@ -37,16 +37,16 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="relative block aspect-[16/10] overflow-hidden"
+        className="project-preview relative block aspect-[16/10] overflow-hidden"
       >
         <Image
           src={project.image || '/placeholder.svg'}
           alt={`${project.name} screenshot`}
           fill
           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1280px) 33vw, 380px"
-          className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+          className="object-cover object-top"
         />
-        <div className="absolute inset-0 flex items-center justify-center bg-[rgba(4,6,26,0.6)] opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+        <div className="absolute inset-0 flex items-center justify-center bg-[rgba(4,6,26,0.7)] opacity-0">
           <span className="inline-flex items-center gap-2 rounded-md bg-gradient-to-br from-aurora to-aurora-blue px-5 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.25em] text-primary-foreground">
             <ArrowUpRight size={14} />
             {project.category === 'sample' ? 'Open Sample' : 'Open Live Site'}

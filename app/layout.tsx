@@ -6,7 +6,7 @@ import { siteUrl } from '@/lib/site'
 import { profile } from '@/lib/portfolio-data'
 import { SiteBackground } from '@/components/site-background'
 import { ThemeProvider } from '@/components/theme'
-import { Navbar } from '@/components/navbar'
+import { Navbar, PageContent } from '@/components/navbar'
 import { CustomCursor } from '@/components/custom-cursor'
 const playfair = Playfair_Display({
   variable: '--font-playfair',
@@ -104,15 +104,6 @@ const personJsonLd = {
     'Cybersecurity',
   ],
 }
-// Run before first paint, including on refresh and direct links.
-const initTheme = `(() => {
-  let theme
-  try { theme = localStorage.getItem('zircon-theme') } catch {}
-  if (theme !== 'dark' && theme !== 'light') {
-    theme = 'dark'
-  }
-  document.documentElement.dataset.theme = theme
-})()`
 
 export default function RootLayout({
   children,
@@ -123,12 +114,9 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      suppressHydrationWarning
+      data-theme="dark"
       className={`${playfair.variable} ${dmSans.variable} ${dmMono.variable} bg-background`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: initTheme }} />
-      </head>
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"
@@ -139,7 +127,7 @@ export default function RootLayout({
           <SiteBackground />
           <div className="noise-overlay" aria-hidden="true" />
           <Navbar />
-          <main className="relative z-10">{children}</main>
+          <PageContent>{children}</PageContent>
         </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

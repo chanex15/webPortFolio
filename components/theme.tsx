@@ -1,12 +1,12 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { MoonStar, Sun } from 'lucide-react'
 
 type Theme = 'light' | 'dark'
 const ThemeContext = createContext<{
-  theme: Theme | null
+  theme: Theme
   toggle: (button: HTMLButtonElement) => void
 } | null>(null)
 
@@ -23,37 +23,22 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  // Keep the server and first client render identical. CSS already has the
-  // right palette from the small pre-paint script in the root layout.
-  const [theme, setTheme] = useState<Theme | null>(null)
-
-  useEffect(() => {
-    const sync = () => {
-      let saved: string | null = null
-      try { saved = localStorage.getItem('zircon-theme') } catch { /* private browsing */ }
-      const next = saved === 'light' ? 'light' : 'dark'
-      applyTheme(next)
-      setTheme(next)
-    }
-    const onStorage = (event: StorageEvent) => {
-      if (!event.key || event.key === 'zircon-theme') sync()
-    }
-    sync()
-    window.addEventListener('storage', onStorage)
-    return () => {
-      window.removeEventListener('storage', onStorage)
-    }
-  }, [])
+  const [theme, setTheme] = useState<Theme>('dark')
 
   function toggle(button: HTMLButtonElement) {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
     const change = () => {
-      try { localStorage.setItem('zircon-theme', next) } catch { /* use in-memory state */ }
       applyTheme(next)
       flushSync(() => setTheme(next))
     }
-    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       change()
+      return
+    }
+    if (!document.startViewTransition) {
+      change()
+      const sky = document.querySelector(next === 'dark' ? '.night-sky' : '.day-sky')
+      sky?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' })
       return
     }
 

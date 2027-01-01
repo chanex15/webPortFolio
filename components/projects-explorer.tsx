@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { useLayoutEffect, useRef } from 'react'
 import { ProjectCard } from '@/components/project-card'
 import type { Project, ProjectCategory } from '@/lib/portfolio-data'
 
@@ -31,7 +32,25 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
     ? (trackParam as Filter)
     : 'all'
 
+  const results = useRef<HTMLDivElement>(null)
+  const previous = useRef(active)
+  useLayoutEffect(() => {
+    if (previous.current === active) return
+    previous.current = active
+    if (!results.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    // Animate only the first row. Leave the remaining cards to the scroll observer.
+    const columns = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1
+    const cards = Array.from(results.current.querySelectorAll('.project-card')).slice(0, columns)
+    const animations = cards.map((card, index) => card.animate?.(
+      [{ opacity: .45, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 260, delay: index * 40, easing: 'ease-out', fill: 'backwards' },
+    ))
+    return () => animations.forEach(animation => animation?.cancel())
+  }, [active])
+
   function setActive(id: Filter) {
+    if (active === id) return
     const params = new URLSearchParams(searchParams.toString())
     if (id === 'all') params.delete('track')
     else params.set('track', id)
@@ -47,7 +66,7 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
   return (
     <>
       {/* Sub-section tabs */}
-      <div className="mb-10 flex flex-wrap gap-2.5">
+      <div className="project-filters mb-10 flex flex-wrap gap-2.5">
         {tabs.map((tab) => {
           const isActive = active === tab.id
           return (
@@ -76,16 +95,18 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
           )
         })}
       </div>
-      {active !== 'sample' && <ProjectGrid items={work} />}
-      {(active === 'all' || active === 'sample') && (
-        <section aria-labelledby="sample-heading" className={active === 'all' ? 'mt-16 border-t border-border pt-12' : ''}>
-          <h2 id="sample-heading" className="font-serif text-4xl text-gradient">Sample projects</h2>
-          <p className="mb-8 mt-3 text-muted-foreground">
-            I built these independent demos to explore layouts, interactions and different types of websites.
-          </p>
-          <ProjectGrid items={samples} />
-        </section>
-      )}
+      <div ref={results}>
+        {active !== 'sample' && <ProjectGrid items={work} />}
+        {(active === 'all' || active === 'sample') && (
+          <section aria-labelledby="sample-heading" className={active === 'all' ? 'mt-16 border-t border-border pt-12' : ''}>
+            <h2 id="sample-heading" className="font-serif text-4xl text-gradient">Sample projects</h2>
+            <p className="mb-8 mt-3 text-muted-foreground">
+              I built these independent demos to explore layouts, interactions and different types of websites.
+            </p>
+            <ProjectGrid items={samples} />
+          </section>
+        )}
+      </div>
     </>
   )
 }
