@@ -15,7 +15,6 @@ export function ContactForm() {
     e.preventDefault()
     setLoading(true)
     setError(null)
-
     // Store form element BEFORE any async work
     const form = e.currentTarget
 
@@ -31,13 +30,15 @@ export function ContactForm() {
       setTimeout(() => setSent(false), 4000)
       return
     }
-
     const object = Object.fromEntries(formData)
     const json = JSON.stringify(object)
 
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 15000)
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
@@ -46,7 +47,6 @@ export function ContactForm() {
       })
 
       const result = await response.json()
-
       if (result.success) {
         setSent(true)
         // Reset using the stored form reference
@@ -59,17 +59,19 @@ export function ContactForm() {
     } catch (err) {
       console.error('Submission error:', err)
       // Better error message based on error type
-      if (err instanceof TypeError && err.message.includes('fetch')) {
+      if (controller.signal.aborted) {
+        setError('The request timed out. Please check your connection and try again.')
+      } else if (err instanceof TypeError && err.message.includes('fetch')) {
         setError('Network error. Check your connection and try again.')
       } else {
         setError('Something went wrong. Please try again.')
       }
       setTimeout(() => setError(null), 5000)
     } finally {
+      window.clearTimeout(timeout)
       setLoading(false)
     }
   }
-
   return (
     <form onSubmit={handleSubmit} className="flex h-full flex-col rounded-3xl glass p-8 md:p-10">
       {/* Honeypot field — hidden from humans, irresistible to bots */}
@@ -131,7 +133,6 @@ export function ContactForm() {
     </form>
   )
 }
-
 function Field({
   label,
   name,

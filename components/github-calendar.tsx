@@ -7,14 +7,15 @@ import { profile } from '@/lib/portfolio-data'
 /*
  * Live GitHub contribution calendar.
  * Data: github-contributions-api.jogruber.de (same source as react-github-calendar).
- * Colors: GitHub's exact dark-mode contribution palette.
+ * Colors: Use the same contribution levels in both themes.
  */
 
 const GITHUB_USER = profile.githubHandle.split('/').pop() || 'chanex15'
 const API = `https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}`
-
-// GitHub dark default: level 0 (empty) → level 4 (peak)
-const LEVEL_COLORS = ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'] as const
+const LEVEL_COLORS = [
+  'var(--level-0, #161b22)', 'var(--level-1, #0e4429)', 'var(--level-2, #006d32)',
+  'var(--level-3, #26a641)', 'var(--level-4, #39d353)',
+] as const
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const
 const DAY_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', ''] as const
@@ -23,7 +24,6 @@ type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }
 type Week = (Day | null)[]
 
 const CURRENT_YEAR = new Date().getFullYear()
-
 function buildWeeks(days: Day[]): Week[] {
   const weeks: Week[] = []
   let current: Week = []
@@ -40,7 +40,6 @@ function buildWeeks(days: Day[]): Week[] {
   if (current.length > 0) weeks.push(current)
   return weeks
 }
-
 function monthLabels(weeks: Week[]) {
   const labels: { index: number; label: string }[] = []
   let lastMonth = -1
@@ -57,7 +56,6 @@ function monthLabels(weeks: Week[]) {
   })
   return labels
 }
-
 function formatDate(date: string) {
   return new Date(`${date}T00:00:00`).toLocaleDateString('en-US', {
     month: 'short',
@@ -69,11 +67,12 @@ function formatDate(date: string) {
 export function GitHubCalendar() {
   const [days, setDays] = useState<Day[] | null>(null)
   const [error, setError] = useState(false)
-
   useEffect(() => {
     let cancelled = false
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 8000)
     setError(false)
-    fetch(`${API}?y=last`)
+    fetch(`${API}?y=last`, { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Request failed'))))
       .then((data: { contributions: Day[] }) => {
         if (!cancelled) setDays(data.contributions ?? [])
@@ -81,15 +80,16 @@ export function GitHubCalendar() {
       .catch(() => {
         if (!cancelled) setError(true)
       })
+      .finally(() => window.clearTimeout(timeout))
     return () => {
       cancelled = true
+      window.clearTimeout(timeout)
+      controller.abort()
     }
   }, [])
-
   const weeks = useMemo(() => (days ? buildWeeks(days) : []), [days])
   const labels = useMemo(() => monthLabels(weeks), [weeks])
   const total = useMemo(() => (days ? days.reduce((sum, day) => sum + day.count, 0) : 0), [days])
-
   return (
     <div className="rounded-2xl glass p-4 md:p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -106,7 +106,6 @@ export function GitHubCalendar() {
           />
         </a>
       </div>
-
       {error ? (
         <p className="py-10 text-center font-mono text-[0.7rem] uppercase tracking-[0.25em] text-muted-foreground">
           Couldn&apos;t load activity —{' '}
@@ -163,7 +162,6 @@ export function GitHubCalendar() {
           </div>
         </div>
       )}
-
       {!error && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <p className="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-muted-foreground">

@@ -1,0 +1,513 @@
+/* Cloud palette. Dark values live with the original tokens in globals.css. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --c0: #fff9ef;
+  --c1: #fff0db;
+  --c2: #f4cdb8;
+  --aurora1: #88401f;
+  --aurora2: #734065;
+  --aurora3: #963650;
+  --aurora4: #953450;
+  --gold: #76501c;
+  --background: #fff6ed;
+  --foreground: #301c2a;
+  --card: rgb(255 243 227 / 90%);
+  --card-foreground: var(--foreground);
+  --popover: #fff9f1;
+  --popover-foreground: var(--foreground);
+  --primary: var(--aurora1);
+  --primary-foreground: white;
+  --secondary: rgb(255 255 255 / 52%);
+  --secondary-foreground: var(--foreground);
+  --muted: rgb(109 61 57 / 9%);
+  --muted-foreground: #553843;
+  --accent: rgb(141 68 32 / 10%);
+  --accent-foreground: var(--aurora1);
+  --destructive: #a51838;
+  --border: rgb(108 50 26 / 19%);
+  --input: rgb(107 66 56 / 45%);
+  --ring: #b45627;
+  --nav-surface: rgb(255 243 229 / 90%);
+  --headline: var(--foreground);
+  --emphasis: var(--foreground);
+  --portrait-ring: conic-gradient(white, #ff9c7e 25%, white 46%, #fff3d9 70%, #ffc369 86%, white);
+  --portrait-shadow: 0 18px 50px #54263a4d, 0 0 50px 12px #fff9;
+  --glow: 0 8px 22px -6px #591c3457, inset 0 1px 0 #ffffff42;
+  --scroll-thumb: #a46352;
+  --level-0: #e4edf7;
+  --level-1: #9be9a8;
+  --level-2: #40c463;
+  --level-3: #30a14e;
+  --level-4: #216e39;
+}
+[data-theme="light"] ::selection { color: white; background: #913c36; }
+[data-theme="light"] .glass {
+  border-color: #ffffffa6;
+  box-shadow: inset 0 1px 0 #fffd, 0 10px 40px -16px #953a3038;
+}
+[data-theme="light"] :is(input, textarea) { background: #ffffff96; }
+[data-theme="light"] ::placeholder { color: #694852; }
+[data-theme="light"] .text-red-400 { color: var(--destructive); }
+[data-theme="light"] footer { background: #fae4d6e6; }
+[data-theme="light"] a.glow-teal:hover { box-shadow: 0 10px 28px -6px #43132880; }
+[data-theme="light"] button[aria-pressed="true"] {
+  background: var(--aurora1);
+  color: var(--primary-foreground);
+}
+[data-theme="light"] button[aria-pressed="true"] span {
+  color: inherit;
+  background: #ffffff30;
+}
+
+/* The horizon and the two nearer cloud banks drift at independent speeds. */
+.day-sky, .night-sky, .cloudscape, .stardust, .deep-field {
+  position: absolute;
+  inset: 0;
+}
+.day-sky {
+  display: none;
+  background: #2a233b;
+}
+[data-theme="light"] .day-sky { display: block; }
+/* One twilight tint over all three moving layers keeps their edges aligned. */
+.day-sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(110deg, #1a0d2554, transparent 60%),
+    linear-gradient(#130f25db, #412139bb 44%, #773a36ad 72%, #2e1528d9);
+}
+.cloudscape {
+  inset: -5%;
+  background: url('/sky/cloudscape.webp') center 46% / cover no-repeat;
+  animation: high-wind 33s ease-in-out -11s infinite alternate;
+}
+.cloud-bank {
+  position: absolute;
+  width: clamp(66svh, 73vw, 114svh);
+  aspect-ratio: 3 / 2;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.cloud-bank-left {
+  left: 0;
+  bottom: -10svh;
+  background-image: url('/sky/cumulus-left.webp');
+  mask-image: linear-gradient(to right, black 76%, transparent);
+  animation: west-wind 18s ease-in-out -6s infinite alternate;
+}
+.cloud-bank-right {
+  right: 0;
+  bottom: -16svh;
+  background-image: url('/sky/cumulus-right.webp');
+  mask-image: linear-gradient(to left, black 74%, transparent);
+  animation: east-wind 24s ease-in-out -10s infinite alternate;
+}
+@keyframes high-wind {
+  from { transform: translate3d(-3.5%, 1.5%, 0); }
+  to { transform: translate3d(3.5%, -1.5%, 0); }
+}
+@keyframes west-wind {
+  from { transform: translate3d(-3%, 3%, 0); }
+  to { transform: translate3d(-24%, -6%, 0); }
+}
+@keyframes east-wind {
+  from { transform: translate3d(2%, -6%, 0); }
+  to { transform: translate3d(26%, 4%, 0); }
+}
+@media (aspect-ratio < 1/1) {
+  .cloudscape {
+    background-image: url('/sky/cloudscape-tall.webp');
+    background-position: 54% 4%;
+  }
+  .cloud-bank-left { bottom: -5svh; }
+  .cloud-bank-right { bottom: -7svh; }
+}
+
+[data-theme="light"] main {
+  color: var(--foreground);
+  --foreground: #fff9ef;
+  --muted-foreground: #fff1e2;
+  --aurora1: #ffdc92;
+  --aurora4: #ffae8c;
+  --border: #ffddb857;
+  --primary-foreground: #301c2a;
+  --portrait-shadow: 0 12px 38px #22102170, 0 0 32px #ffbf7940;
+}
+[data-theme="light"] header.border-transparent {
+  --foreground: white;
+  --muted-foreground: #fff5e4;
+  --aurora1: #ffdc92;
+  --aurora4: #ffae8c;
+  --border: #ffffff70;
+  text-shadow: 0 1px 6px #221331c9;
+}
+header > [inert] { border-top-width: 0; }
+[data-theme="light"] header nav > a > span:first-child { filter: hue-rotate(45deg); }
+[data-theme="light"] header.border-transparent .theme-switch { --aurora1: #733322; }
+[data-theme="light"] .hero-intro {
+  --headline: #fff5e3;
+  --aurora1: #ffdc92;
+  --emphasis: white;
+  position: relative;
+  isolation: isolate;
+  text-shadow: 0 2px 14px #35132d66;
+}
+[data-theme="light"] .hero-intro::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto -33% 50%;
+  translate: -50% 0;
+  width: max(78%, 48rem);
+  background: radial-gradient(ellipse closest-side, #240e263d 10%, #31143433 50%, transparent);
+}
+[data-theme="light"] .hero-intro .text-gradient-animate,
+[data-theme="light"] .hero-emphasis,
+[data-theme="light"] .hero-signature .text-gradient,
+[data-theme="light"] header.border-transparent .text-gradient {
+  background: linear-gradient(105deg, #ffe39c 8%, #ffbf82 55%, #ffa493);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: none;
+  text-shadow: none;
+}
+[data-theme="light"] .hero-intro p {
+  text-shadow: 0 1px 4px #381029;
+}
+[data-theme="light"] .hero-signature {
+  text-shadow: 0 1px 6px #251020;
+}
+[data-theme="light"] .hero-actions { text-shadow: none; }
+/* Use dark ink only on the light surfaces above the sky. */
+[data-theme="light"] main :is(.glass, footer, .portrait) {
+  --foreground: #301c2a;
+  --muted-foreground: #553843;
+  --aurora1: #88401f;
+  --aurora4: #953450;
+  --border: rgb(108 50 26 / 19%);
+  --primary-foreground: white;
+  color: var(--foreground);
+  text-shadow: none;
+}
+[data-theme="light"] main:not(:has(.hero)) { min-height: 100svh; }
+@media (width < 960px) {
+  [data-theme="light"] .hero-intro::before {
+    width: max(144%, 44rem);
+    background: radial-gradient(ellipse closest-side, #230d2270 24%, #37132c45 55%, transparent);
+  }
+}
+/* Starlight fallback for browsers without WebGL. */
+.stardust {
+  inset: -12%;
+  background:
+    radial-gradient(1.6px at 23px 42px, white, transparent) 0 0 / 139px 127px,
+    radial-gradient(2px at 57px 34px, white, transparent) 0 0 / 211px 169px,
+    radial-gradient(3px at 72px 26px, #fff, transparent) 0 0 / 327px 389px,
+    radial-gradient(1.4px at 32px 76px, #fffdee, transparent) 0 0 / 83px 151px;
+  animation: star-drift 24s linear -7s infinite alternate, shimmer 4s ease-in-out infinite alternate;
+}
+@keyframes star-drift {
+  from { transform: translate3d(-5%, 6%, 0); }
+  to { transform: translate3d(5%, -6%, 0); }
+}
+@keyframes shimmer { from { opacity: .28; } to { opacity: .95; } }
+/* The portrait and landscape exposures share a bright filament on the right. */
+.night-sky {
+  display: none;
+  overflow: hidden;
+  background: #040404;
+}
+[data-theme="dark"] .night-sky { display: block; }
+.deep-field {
+  background: url('/sky/silver-wide.webp') 78% 54% / cover no-repeat;
+  animation: deep-field-drift 28s ease-in-out -10s infinite alternate;
+}
+@keyframes deep-field-drift {
+  from { transform: translate3d(-3%, 1.6%, 0) scale(1.075); }
+  to { transform: translate3d(2.5%, -1.6%, 0) scale(1.105); }
+}
+.night-sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#000b, transparent 17%, transparent 66%, #000a),
+    radial-gradient(ellipse 33% 38% at 50% 38%, #0009, transparent);
+}
+@media (aspect-ratio < 11/10) {
+  .deep-field {
+    background-image: url('/sky/silver-portrait.webp');
+    bottom: -11%;
+    background-position: 51% 31%;
+  }
+  .night-sky::after {
+    background:
+      linear-gradient(#0009, transparent 15%, transparent 61%, #000a 77%, #0007),
+      radial-gradient(ellipse 66% 19% at 50% 29%, #000b 16%, transparent);
+  }
+}
+[data-theme="dark"] main:not(:has(.hero)) { min-height: 100svh; }
+[data-theme="dark"] main:not(:has(.hero)),
+[data-theme="dark"] .hero ~ section,
+[data-theme="dark"] .hero ~ footer {
+  background: var(--section-shade);
+}
+/* Ease into the project backdrop without a visible edge over the moving sky. */
+[data-theme="dark"] .hero + section {
+  background: linear-gradient(transparent, #03030317 2rem, #03030375 6rem, var(--section-shade) 8rem);
+}
+
+/* Two-position day/night switch */
+.theme-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 2rem);
+  position: relative;
+  isolation: isolate;
+  place-items: center;
+  padding: 0 3px;
+  height: 2.5rem;
+  border-radius: 2rem;
+  border: 1px solid #96bcff52;
+  background: #07152c91;
+  color: #accde0;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+}
+.theme-switch::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 100%;
+  z-index: -1;
+  transform: translateX(100%);
+  background: #143854;
+  box-shadow: inset 0 0 0 1px #00ffc84d, 0 0 13px #00ffc822;
+  transition: transform .35s cubic-bezier(.2,.9,.3,1.2);
+}
+.theme-switch svg:last-child { color: var(--aurora1); }
+[data-theme="light"] .theme-switch {
+  color: #9a5100;
+  background: #ffffff91;
+  box-shadow: 0 3px 12px #29487326;
+  border-color: #ffffffd1;
+}
+[data-theme="light"] .theme-switch::before {
+  transform: translateX(0);
+  background: linear-gradient(#fffefa, #ffedc6);
+  box-shadow: inset 0 0 0 1px #fff, 0 2px 7px #6b512733;
+}
+.theme-switch:hover { border-color: var(--aurora1); }
+.theme-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+
+/* The new sky opens from the switch itself. */
+::view-transition-old(root), ::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: sky-reveal .75s cubic-bezier(.55,0,.2,1) both;
+}
+@keyframes sky-reveal {
+  from { clip-path: circle(0 at var(--switch-x) var(--switch-y)); }
+  to { clip-path: circle(145vmax at var(--switch-x) var(--switch-y)); }
+}
+
+/* Both themes use the same layout so the text stays put during a switch. */
+.hero-intro { padding-top: 6.25rem; }
+.hero-intro h1 {
+  font-size: clamp(3.5rem, min(6.1vw, 10svh), 6rem);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+.hero-emphasis {
+  display: block;
+  font-weight: 400;
+  font-style: italic;
+  padding: 0 .1em .13em;
+  color: var(--aurora1);
+  -webkit-text-fill-color: currentColor;
+}
+.hero-intro p {
+  max-width: min(32vw, 23rem);
+  text-wrap: balance;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+.signature-content { padding-top: 2rem; }
+.portrait {
+  width: clamp(11rem, 26svh, 16rem);
+  height: auto;
+  aspect-ratio: 1;
+}
+.portrait::before,
+.portrait::after {
+  content: '';
+  position: absolute;
+  inset: -1.1rem;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 20px #fff8;
+}
+.portrait::after {
+  inset: -1.7rem;
+  border-color: #fffa;
+  background: radial-gradient(circle at 85.35% 14.65%, white 1.3%, #fff7 2%, transparent 5%);
+  animation: spinRing 32s linear infinite;
+}
+[data-theme="light"] .hero-signature span.rounded-full,
+[data-theme="light"] .hero-actions a + a { background: #2b132599; }
+.hero-actions a {
+  min-width: 12.5rem;
+  justify-content: center;
+  border-radius: 2rem;
+  padding-block: .9rem;
+}
+@media (960px <= width < 1200px) {
+  .hero-roles { max-width: 17rem; }
+  .portrait { max-width: 22vw; }
+}
+@media (width < 960px) {
+  .hero-roles { justify-content: center; }
+  .hero-intro { padding: 6rem 1rem 1rem; }
+  .hero-roles span { padding: .32rem .55rem; letter-spacing: .09em; }
+  .hero-intro h1 { font-size: clamp(2.45rem, 10.8vw, 3.5rem); }
+  .hero-intro p { max-width: 24rem; font-size: .88rem; }
+  .portrait { width: clamp(7.25rem, 17svh, 10rem); }
+  .portrait::before { inset: -.8rem; }
+  .portrait::after { inset: -1.2rem; }
+  .hero-signature { padding-bottom: 1.75rem; }
+  .hero-actions { flex-direction: row; gap: .6rem; }
+  .hero-actions a {
+    font-size: .63rem;
+    letter-spacing: .14em;
+    padding-inline: clamp(.6rem, 3vw, 1.4rem);
+    min-width: 0;
+  }
+}
+@media (width < 600px) {
+  .hero-roles { gap: .32rem; }
+  .hero-roles span {
+    font-size: .625rem;
+    padding-inline: .42rem;
+    letter-spacing: .065em;
+  }
+}
+@media (width < 370px) {
+  nav > a span:last-child { font-size: .84rem; }
+  .hero-roles { display: grid; grid-template-columns: repeat(2, 1fr); margin-inline: auto; }
+}
+@media (height <= 760px) and (width < 960px) {
+  .hero-intro { padding-top: 5.3rem; padding-bottom: .4rem; }
+  .hero-intro > div:first-child { margin-bottom: .75rem; }
+  .signature-content { padding-top: 1.5rem; }
+  .hero-intro p { margin-top: .45rem; }
+  .hero-signature { padding-bottom: 1rem; }
+  .signature-content { gap: 1.5rem; }
+  .hero-roles { margin-top: .6rem; }
+}
+@media (width < 600px) {
+  .portrait { width: clamp(6.75rem, 15svh, 9rem); }
+  .hero-intro { padding-bottom: clamp(1.3rem, 12svh - 3.5rem, 3rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .day-sky *, .night-sky *, .hero *, .hero ::after, .theme-switch::before,
+  .text-gradient-animate {
+    animation: none !important;
+    transition: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
+/* Avoid compositing a separate backdrop blur for every project while scrolling. */
+.project-card.glass { backdrop-filter: none; -webkit-backdrop-filter: none; }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .glass, header, .hero-roles span, .theme-switch, .hero-actions a { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .noise-overlay { display: none; }
+}
+
+/* Monochrome starlight */
+:root[data-theme="dark"] {
+  --background: #040404;
+  --section-shade: #0303038c;
+  --foreground: #e8eeff;
+  --headline: #dcebff;
+  --emphasis: #dcebff;
+  --aurora1: #f8f8f8;
+  --aurora4: #c6c6c6;
+  --muted-foreground: #bac9e3;
+  --border: #ffffff35;
+  --input: #ffffff59;
+  --card: rgb(13 13 13 / 78%);
+  --nav-surface: rgb(8 8 8 / 87%);
+  --glow: 0 4px 16px #0004;
+  --portrait-shadow: 0 12px 40px #0008, 0 0 0 5px #ffffff08;
+  --scroll-thumb: #757575;
+  --accent: #ffffff12;
+  --accent-foreground: #fff;
+  --ring: #ededed;
+}
+/* Limit the original brand colors to lettering on the silver sky. */
+[data-theme="dark"] :is(.text-gradient, .text-gradient-animate, .hero-emphasis) {
+  background: linear-gradient(135deg, #00ffc8, #00b4ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: none;
+  text-shadow: none;
+}
+[data-theme="dark"] .text-aurora { color: #00ffc8; }
+[data-theme="dark"] nav a[aria-current="page"] { color: #00ffc8; }
+[data-theme="dark"] .hero-intro p,
+[data-theme="dark"] .hero-signature { text-shadow: 0 1px 8px #000; }
+[data-theme="dark"] .hero-signature .text-gradient,
+[data-theme="dark"] .hero-actions { text-shadow: none; }
+[data-theme="dark"] .hero-actions a + a,
+[data-theme="dark"] .hero-roles span { background: #080808ad; }
+[data-theme="dark"] .hero-actions a:first-child:hover {
+  box-shadow: 0 6px 24px #ffffff38;
+}
+[data-theme="dark"] .portrait {
+  --portrait-ring: conic-gradient(
+    #afffff, #0bbaf9 5%, #0a4873 19%, #0c2036 42%,
+    #00efce 54%, #154c64 64%, #0c2036 80%, #00eec6 98%, #afffff
+  );
+}
+[data-theme="dark"] .portrait::before {
+  border-color: #85e9ff55;
+  box-shadow: 0 0 20px #00baff20;
+}
+[data-theme="dark"] .portrait::after {
+  border-color: #a9edff40;
+  box-shadow: none;
+  background: radial-gradient(circle at 85.35% 14.65%, white 1.5px, #4affde 3px, #00ffc85c 5px, transparent 13px);
+  animation-duration: 15s;
+  animation-direction: reverse;
+}
+[data-theme="dark"] .theme-switch {
+  border-color: #ffffff45;
+  background: #0808088c;
+  color: #bcbcbc;
+}
+[data-theme="dark"] .theme-switch::before {
+  background: #ffffff20;
+  box-shadow: inset 0 0 0 1px #ffffff57;
+}
+
+/* Render the headline immediately. Let supporting content settle in. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro > p,
+  .signature-content > div {
+    animation: arrive .48s ease-out backwards;
+  }
+  .signature-content > div { animation-delay: .08s; }
+  .signature-content > .hero-actions { animation-delay: .14s; }
+}
+@keyframes arrive {
+  from { opacity: .65; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

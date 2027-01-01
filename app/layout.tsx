@@ -5,9 +5,9 @@ import './globals.css'
 import { siteUrl } from '@/lib/site'
 import { profile } from '@/lib/portfolio-data'
 import { SiteBackground } from '@/components/site-background'
+import { ThemeProvider } from '@/components/theme'
 import { Navbar } from '@/components/navbar'
 import { CustomCursor } from '@/components/custom-cursor'
-
 const playfair = Playfair_Display({
   variable: '--font-playfair',
   subsets: ['latin'],
@@ -24,11 +24,9 @@ const dmMono = DM_Mono({
   subsets: ['latin'],
   weight: ['300', '400', '500'],
 })
-
 const title = 'Christian Paul Amantiad — Full-Stack Web Developer'
 const description =
   'Portfolio of Christian Paul P. Amantiad — a full-stack web developer from Cagayan de Oro, Philippines, building fast, secure, user-centered web applications end to end.'
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
@@ -74,13 +72,11 @@ export const metadata: Metadata = {
     apple: '/zircon-logo.png',
   },
 }
-
 export const viewport = {
   themeColor: '#000005',
   width: 'device-width',
   initialScale: 1,
 }
-
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -108,6 +104,15 @@ const personJsonLd = {
     'Cybersecurity',
   ],
 }
+// Run before first paint, including on refresh and direct links.
+const initTheme = `(() => {
+  let theme
+  try { theme = localStorage.getItem('zircon-theme') } catch {}
+  if (theme !== 'dark' && theme !== 'light') {
+    theme = 'dark'
+  }
+  document.documentElement.dataset.theme = theme
+})()`
 
 export default function RootLayout({
   children,
@@ -117,18 +122,25 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`${playfair.variable} ${dmSans.variable} ${dmMono.variable} bg-background`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initTheme }} />
+      </head>
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <CustomCursor />
-        <SiteBackground />
-        <div className="noise-overlay" aria-hidden="true" />
-        <Navbar />
-        <main className="relative z-10">{children}</main>
+        <ThemeProvider>
+          <CustomCursor />
+          <SiteBackground />
+          <div className="noise-overlay" aria-hidden="true" />
+          <Navbar />
+          <main className="relative z-10">{children}</main>
+        </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

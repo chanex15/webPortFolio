@@ -2,14 +2,15 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
-@custom-variant dark (&:is(.dark *));
+@import './atmosphere.css';
+
+@custom-variant dark (&:is([data-theme="dark"] *));
 
 @theme inline {
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), Georgia, serif;
   --font-mono: var(--font-dm-mono), ui-monospace, monospace;
   --font-heading: var(--font-playfair), Georgia, serif;
-
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -28,7 +29,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-
   /* brand tokens */
   --color-aurora: var(--aurora1);
   --color-aurora-blue: var(--aurora4);
@@ -42,8 +42,15 @@
   --radius-xl: calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
 }
-
 :root {
+  color-scheme: dark;
+  --nav-surface: rgb(4 6 26 / 94%);
+  --headline: rgb(220 235 255 / 78%);
+  --emphasis: rgb(220 235 255 / 90%);
+  --portrait-ring: conic-gradient(#00ffc8, #00b4ff 30%, #7b5ea7 60%, #ff6b9d 80%, #00ffc8);
+  --portrait-shadow: 0 20px 60px rgb(0 0 0 / 80%), 0 0 80px rgb(0 255 200 / 12%);
+  --glow: 0 0 30px rgb(0 255 200 / 25%);
+  --scroll-thumb: rgb(0 255 200 / 45%);
   --c0: #000005;
   --c1: #04061a;
   --c2: #0a0e2e;
@@ -52,7 +59,6 @@
   --aurora3: #ff6b9d;
   --aurora4: #00b4ff;
   --gold: #c8a96e;
-
   --background: #000005;
   --foreground: #e8eeff;
   --card: rgba(8, 12, 35, 0.55);
@@ -73,7 +79,6 @@
   --ring: rgba(0, 255, 200, 0.5);
   --radius: 0.625rem;
 }
-
 @layer base {
   * {
     @apply border-border;
@@ -91,7 +96,6 @@
     color: #fff;
   }
 }
-
 @layer utilities {
   .text-gradient {
     background: linear-gradient(135deg, var(--aurora1), var(--aurora4));
@@ -108,29 +112,27 @@
     animation: gradientShift 5s ease infinite;
   }
   .glass {
-    background: rgba(8, 12, 35, 0.55);
+    background: var(--card);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border);
   }
   .glow-teal {
-    box-shadow: 0 0 30px rgba(0, 255, 200, 0.25);
+    box-shadow: var(--glow);
   }
 }
-
 /* ── Scrollbar ── */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #04061a;
+  background: var(--c1);
 }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(var(--aurora1), var(--aurora4));
   border-radius: 10px;
 }
-
 /* Hide page scrollbar until the pointer is over the page (desktop) */
 @media (pointer: fine) {
   html {
@@ -138,7 +140,7 @@
     scrollbar-color: transparent transparent;
   }
   html:hover {
-    scrollbar-color: rgba(0, 255, 200, 0.35) #04061a;
+    scrollbar-color: var(--scroll-thumb) var(--c1);
   }
   ::-webkit-scrollbar-track {
     background: transparent;
@@ -147,20 +149,19 @@
     background: transparent;
   }
   html:hover::-webkit-scrollbar-track {
-    background: #04061a;
+    background: var(--c1);
   }
   html:hover::-webkit-scrollbar-thumb {
     background: linear-gradient(var(--aurora1), var(--aurora4));
   }
 }
-
 /* ── Slim scrollbar (inline scroll areas) — hidden until hover ── */
 .scrollbar-slim {
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
 }
 .scrollbar-slim:hover {
-  scrollbar-color: rgba(0, 255, 200, 0.45) transparent;
+  scrollbar-color: var(--scroll-thumb) transparent;
 }
 .scrollbar-slim::-webkit-scrollbar {
   width: 5px;
@@ -174,9 +175,8 @@
   border-radius: 10px;
 }
 .scrollbar-slim:hover::-webkit-scrollbar-thumb {
-  background: rgba(0, 255, 200, 0.45);
+  background: var(--scroll-thumb);
 }
-
 /* ── Noise overlay ── */
 .noise-overlay {
   position: fixed;
@@ -187,7 +187,6 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 200px;
 }
-
 @keyframes gradientShift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -197,17 +196,9 @@
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
-@keyframes pulseDot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.5); opacity: 0.6; }
-}
 @keyframes scrollBob {
   0%, 100% { top: 6px; opacity: 1; }
   50% { top: 16px; opacity: 0.3; }
-}
-@keyframes auroraFloat {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(30px, -20px) scale(1.1); }
 }
 @keyframes marquee {
   from { transform: translateX(0); }

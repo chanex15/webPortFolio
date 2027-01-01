@@ -9,7 +9,6 @@ export const metadata = {
   description:
     'A track record across freelance web development, personal projects, and hands-on learning in the modern web stack.',
 }
-
 export default function ExperiencePage() {
   return (
     <>
@@ -23,7 +22,6 @@ export default function ExperiencePage() {
               highlight="timeline"
             />
           </Reveal>
-
           <div className="relative mt-16">
             {/* vertical line */}
             <span
@@ -76,7 +74,6 @@ export default function ExperiencePage() {
           </div>
         </div>
       </section>
-
       {/* Gallery */}
       <section className="px-4 py-20 sm:px-6 md:px-12">
         <div className="mx-auto max-w-7xl">
@@ -104,7 +101,7 @@ export default function ExperiencePage() {
                       className="absolute inset-0 bg-gradient-to-t from-[rgba(4,6,26,0.85)] to-transparent"
                       aria-hidden
                     />
-                    <span className="absolute bottom-3 left-4 font-mono text-[0.7rem] uppercase tracking-[0.3em] text-aurora">
+                    <span className="absolute bottom-3 left-4 font-mono text-[0.7rem] uppercase tracking-[0.3em] text-[#00ffc8]">
                       {item.num}
                     </span>
                   </div>
@@ -117,7 +114,6 @@ export default function ExperiencePage() {
           </div>
         </div>
       </section>
-
       <Footer />
     </>
   )

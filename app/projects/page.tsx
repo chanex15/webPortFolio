@@ -6,13 +6,11 @@ import { ProjectsExplorer } from '@/components/projects-explorer'
 import { Reveal } from '@/components/reveal'
 import { projects } from '@/lib/portfolio-data'
 import { ArrowRight } from 'lucide-react'
-
 export const metadata = {
   title: 'Projects — Christian Paul Amantiad',
   description:
-    'A portfolio of deployed websites, web applications, and WordPress builds — designed, developed, and shipped to production.',
+    'Websites, apps, admin tools and independent design samples by Christian Paul Amantiad.',
 }
-
 export default function ProjectsPage() {
   return (
     <>
@@ -21,17 +19,12 @@ export default function ProjectsPage() {
           <Reveal>
             <SectionHeading
               eyebrow="Selected Work"
-              title="Projects I've shipped to"
-              highlight="production"
+              title="Websites and"
+              highlight="applications"
             />
-            <p className="mt-6 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
-              Browse the full collection or jump into a focused track — pure hand-coded builds,
-              WordPress work, and the systems &amp; admin tools behind the scenes.
-            </p>
           </Reveal>
         </div>
       </section>
-
       <section className="px-4 pb-24 sm:px-6 md:px-12">
         <div className="mx-auto max-w-7xl">
           <Suspense fallback={<div className="h-10" />}>
@@ -39,7 +32,6 @@ export default function ProjectsPage() {
           </Suspense>
         </div>
       </section>
-
       {/* CTA */}
       <section className="px-4 pb-28 sm:px-6 md:px-12">
         <Reveal className="mx-auto max-w-4xl">
@@ -65,7 +57,6 @@ export default function ProjectsPage() {
           </div>
         </Reveal>
       </section>
-
       <Footer />
     </>
   )

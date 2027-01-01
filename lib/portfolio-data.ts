@@ -22,21 +22,18 @@ export const profile = {
   aboutImage: '/portfolio/me2.jpg',
   resume: '/christian-paul-amantiad-resume.pdf',
 }
-
 export const roleTags = ['Web Dev', 'UI / UX', 'Programmer', 'Freelancer']
-
 export const aboutParagraphs = [
   "I'm an Information Technology graduate and full-stack web developer based in Cagayan de Oro City, Philippines. I design, build, and deploy complete web applications — owning each project end to end, from first concept to a fast, polished, production-ready site.",
   'My work sits at the intersection of software engineering and cybersecurity. I build interfaces that are intuitive and responsive, then back them with secure, well-structured code — so everything I ship is as reliable and safe as it is easy to use.',
 ]
-
 export const stats = [
   { num: '23', label: 'Years Old' },
   { num: '2022-2026', label: 'IT Graduate' },
   { num: 'CDO', label: 'Philippines' },
 ]
 
-export type ProjectCategory = 'pure-code' | 'wordpress' | 'system-admin'
+export type ProjectCategory = 'pure-code' | 'sample' | 'system-admin'
 
 export type Project = {
   index: string
@@ -48,86 +45,85 @@ export type Project = {
   blurb: string
   tags: string[]
 }
-
 export const projects: Project[] = [
-     {
+  {
     index: '01',
     name: 'Vitalo',
-    category: 'pure-code',
+    category: 'sample',
     url: 'https://vital-o.vercel.app/',
     domain: 'vital-o.vercel.app',
     image: '/portfolio/vitalo.jpg',
-    blurb: 'Adaptive training plans, nutrition and real Filipino coaches in one calm dashboard.',
+    blurb: 'A fitness dashboard concept for planning workouts, tracking habits and reviewing meals.',
     tags: ['TypeScript', 'Next.js', 'Fitness', 'Habit Tracker'],
   },
   {
     index: '02',
     name: 'Northview Philippines',
-    category: 'pure-code',
+    category: 'sample',
     url: 'https://northview-ph.vercel.app/',
     domain: 'northview-ph.vercel.app',
     image: '/portfolio/northview.jpg',
-    blurb: 'Luxury island villas, beach homes and mountain stays managed across the Philippines.',
+    blurb: 'A rental website concept for browsing villas, beach houses and mountain stays in the Philippines.',
     tags: ['TypeScript', 'Next.js', 'Real Estate', 'Property Management'],
   },
   {
     index: '03',
     name: 'LAKBAY',
-    category: 'pure-code',
+    category: 'sample',
     url: 'https://lakbay-pinas.vercel.app/',
     domain: 'lakbay-pinas.vercel.app',
     image: '/portfolio/lakbay.jpg',
-    blurb: 'Private island journeys — 32 hand-scouted Philippine sanctuaries, from Palawan to Batanes.',
+    blurb: 'A travel booking concept for exploring Philippine islands and planning private trips.',
     tags: ['TypeScript', 'Next.js', 'Travel', 'Booking'],
   },
   {
     index: '04',
     name: 'Astral',
-    category: 'pure-code',
+    category: 'sample',
     url: 'https://astral-int.vercel.app/',
     domain: 'astral-int.vercel.app',
     image: '/portfolio/astral.jpg',
-    blurb: 'The intelligent workspace that helps teams cut through complexity and ship with confidence.',
+    blurb: 'A workspace concept for organizing team projects and tasks.',
     tags: ['TypeScript', 'Next.js', 'SaaS', 'Productivity'],
   },
   {
     index: '05',
     name: 'LeonHome',
-    category: 'pure-code',
+    category: 'sample',
     url: 'https://leonhome.vercel.app/',
     domain: 'leonhome.vercel.app',
     image: '/portfolio/leon.jpg',
-    blurb: 'Luxury smart-home architecture firm with Lutron, Crestron, Tesla and Bang & Olufsen integration.',
+    blurb: 'A smart home design concept showcasing integrated lighting, audio and energy systems.',
     tags: ['TypeScript', 'Next.js', 'Architecture', 'Smart Home'],
   },
   {
     index: '06',
     name: 'Nebula Store',
-    category: 'pure-code',
+    category: 'sample',
     url: 'https://nebulastores.vercel.app/',
     domain: 'nebulastores.vercel.app',
     image: '/portfolio/nebula.jpg',
-    blurb: 'Game store built for Nebula Deck & PC.',
+    blurb: 'A game storefront concept for browsing PC and handheld titles.',
     tags: ['TypeScript', 'Next.js', 'E-commerce', 'Gaming'],
   },
   {
     index: '07',
     name: 'Medinovas',
-    category: 'pure-code',
+    category: 'sample',
     url: 'https://medinovas.vercel.app/',
     domain: 'medinovas.vercel.app',
     image: '/portfolio/medinova.jpg',
-    blurb: 'MediNova Pharmaceuticals is committed to delivering high-quality, affordable medicines that help Filipino families live healthier lives.', 
+    blurb: 'A pharmaceutical website concept presenting medicines and product information.',
     tags: ['TypeScript', 'Next.js', 'Web App'],
   },
   {
     index: '08',
     name: 'Geoffrey Designs',
-    category: 'pure-code',
+    category: 'sample',
     url: 'https://geoffreys.vercel.app/',
     domain: 'geoffreys.vercel.app',
     image: '/portfolio/geoffrey.jpg',
-    blurb: 'Timeless, climate-smart interiors for Filipino homes, resorts and workplaces.',
+    blurb: 'An interior design portfolio concept for homes, resorts and offices.',
     tags: ['TypeScript', 'Next.js', 'Interior Design', 'Portfolio'],
   },
   {
@@ -152,26 +148,26 @@ export const projects: Project[] = [
       'A custom web application developed for the Department of Environment and Natural Resources (DENR) — automating repetitive data tasks to improve operational efficiency and reduce manual processing time.',
     tags: ['TypeScript', 'Next.js', 'PDF Automation', "Gov't"],
   },
-   {
+  {
     index: '11',
     name: 'zrcstudio',
-    category: 'pure-code',
+    category: 'sample',
     url: 'https://zrcstudio.vercel.app/',
     domain: 'zrcstudio.vercel.app',
     image: '/portfolio/zrcstudio.png',
-    blurb: 'ZIRCON STUDIO creates films and photographs for portraits, celebrations, and the people at the heart of them.',
+    blurb: 'A film and photography portfolio concept for portraits and celebrations.',
     tags: ['TypeScript', 'Next.js', 'TailwindCSS'],
   },
-    {
+  {
     index: '12',
     name: 'cloud-gallery',
-    category: 'pure-code',
+    category: 'sample',
     url: 'https://cloud-gallery-five.vercel.app/',
     domain: 'cloud-gallery-five.vercel.app',
     image: '/portfolio/cloud.png',
-    blurb: 'ZR — Images in Orbit, a portrait, birthday, wedding, fashion and event photography showcase',
+    blurb: 'A gallery concept for browsing portraits, weddings, fashion and event photography.',
     tags: ['TypeScript', 'Next.js', 'TailwindCSS'],
-},
+  },
   {
     index: '13',
     name: 'Minneth',
@@ -207,12 +203,12 @@ export const projects: Project[] = [
     name: 'Who is Zircon App',
     category: 'system-admin',
     url: 'https://who-is-zircon-apk.vercel.app/',
-    domain: 'who-is-zircon-apk.vercel.app/',
+    domain: 'who-is-zircon-apk.vercel.app',
     image: '/portfolio/whois.jpeg',
     blurb: 'A native Android shell that mirrors every edit you push to whoiszircon.vercel.app. Pull-to-refresh, status-bar tinting, splash, offline page all themed to match the live site.',
     tags: ['Kotlin', 'WebView', 'Android'],
   },
-   {
+  {
     index: '17',
     name: 'Motor Shop Inventory',
     category: 'system-admin',
@@ -226,14 +222,14 @@ export const projects: Project[] = [
   {
     index: '18',
     name: 'slidephoto',
-    category: 'pure-code',
+    category: 'sample',
     url: 'https://slidephoto.vercel.app/',
     domain: 'slidephoto.vercel.app',
     image: '/portfolio/slide.png',
-    blurb: 'A visual storytelling site capturing people, light, and moments through portraits, weddings, and events',
+    blurb: 'A photography portfolio concept built around slideshows of portraits and events.',
     tags: ['TypeScript', 'Next.js', 'TailwindCSS'],
-},
-    {
+  },
+  {
     index: '19',
     name: 'VividMe',
     category: 'pure-code',
@@ -244,95 +240,17 @@ export const projects: Project[] = [
       'Portfolio & booking platform for a freelance photographer. Packages, gallery, contact form.',
     tags: ['TypeScript', 'Next.js', 'Portfolio'],
   },
-
   {
     index: '20',
     name: 'circle-gallery',
-    category: 'pure-code',
+    category: 'sample',
     url: 'https://circle-gallery.vercel.app/',
     domain: 'circle-gallery.vercel.app',
     image: '/portfolio/circle.png',
-    blurb: 'ZR Studio — a photography portfolio covering portraits, birthdays, weddings, fashion, and events',
+    blurb: 'A circular gallery layout for a photography studio portfolio.',
     tags: ['TypeScript', 'Next.js', 'TailwindCSS'],
-},  {
-    index: '21',
-    name: 'LAKBAY (WordPress)',
-    category: 'wordpress',
-    url: 'https://lakbay.xo.je/',
-    domain: 'lakbay.xo.je',
-    image: '/portfolio/lakbay-Wordpress.jpeg',
-    blurb:
-      'The WordPress build of LAKBAY — a PHP-powered version of the Philippine island travel experience, managed end to end through the WordPress dashboard.',
-    tags: ['PHP', 'WordPress', 'Elementor', 'MySQL'],
-  },
-  {
-    index: '22',
-    name: 'Estoria',
-    category: 'wordpress',
-    url: 'https://estoria.xo.je/',
-    domain: 'estoria.xo.je',
-    image: '/portfolio/estoria-Wordpress.jpeg',
-    blurb:
-      'A polished business and brand presence built on WordPress — responsive design with every page managed through the WP dashboard.',
-    tags: ['PHP', 'WordPress', 'MySQL'],
-  },
-  {
-    index: '23',
-    name: 'Buylix',
-    category: 'wordpress',
-    url: 'https://buylix-a.gt.tc/',
-    domain: 'buylix-a.gt.tc',
-    image: '/portfolio/buylix-wordpress.jpeg',
-    blurb:
-      'A straightforward WordPress business site — clean structure, fast pages, and content that can be updated right from the WP dashboard.',
-    tags: ['PHP', 'WordPress', 'MySQL'],
-  },
-  {
-    index: '24',
-    name: 'Manta Bag',
-    category: 'wordpress',
-    url: 'https://manta-bag.ct.ws/',
-    domain: 'manta-bag.ct.ws',
-    image: '/portfolio/Manta.jpeg',
-    blurb:
-      'A WordPress build for Manta Bag — a clean, product-focused storefront presence for the bag brand, managed end to end through the WP dashboard.',
-    tags: ['PHP', 'WordPress', 'MySQL'],
-  },
-  {
-    index: '25',
-    name: 'Barber CDO',
-    category: 'wordpress',
-    url: 'https://barbercdo.free.je/',
-    domain: 'barbercdo.free.je',
-    image: '/portfolio/Barber.jpeg',
-    blurb:
-      'A WordPress site for a Cagayan de Oro barbershop — services, gallery, and shop info presented in a sharp, modern layout, all editable from the WP dashboard.',
-    tags: ['PHP', 'WordPress', 'MySQL'],
-  },
-  {
-    index: '26',
-    name: 'Calle Vintage',
-    category: 'wordpress',
-    url: 'https://calle-vintage.site.je/',
-    domain: 'calle-vintage.site.je',
-    image: '/portfolio/calle.jpeg',
-    blurb:
-      'A WordPress site for Calle Vintage — a vintage-inspired shop presence with a curated, old-soul aesthetic, built and maintained entirely on WordPress.',
-    tags: ['PHP', 'WordPress', 'MySQL'],
-  },
-  {
-    index: '27',
-    name: 'Panaderya CDO',
-    category: 'wordpress',
-    url: 'https://panaderyacdo.infinityfree.io/',
-    domain: 'panaderyacdo.infinityfree.io',
-    image: '/portfolio/panaderya.jpeg',
-    blurb:
-      'A WordPress site for a local Cagayan de Oro panaderya (bakery) — warm, approachable pages showcasing breads and products, updated right from the WP dashboard.',
-    tags: ['PHP', 'WordPress', 'MySQL'],
   },
 ]
-
 export const galleryItems = [
   {
     image: '/portfolio/1.jpg',
@@ -371,7 +289,6 @@ export const galleryItems = [
       'While working in the office, I developed DENR-TOOLS, a custom application designed to automate repetitive tasks — significantly increasing workflow efficiency.',
   },
 ]
-
 export const experience = [
   {
     period: 'March 2026',
@@ -402,7 +319,6 @@ export const experience = [
     skills: ['HTML', 'CSS', 'JavaScript', 'Figma'],
   },
 ]
-
 export const skillGroups = [
   {
     label: 'Frontend',

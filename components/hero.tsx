@@ -2,46 +2,39 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { profile, roleTags } from '@/lib/portfolio-data'
 import { ArrowRight, Mail } from 'lucide-react'
 
 function TiltCard() {
   const ref = useRef<HTMLDivElement>(null)
-  const [transform, setTransform] = useState('')
-
   const onMove = (e: React.MouseEvent) => {
     const el = ref.current
-    if (!el) return
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const rect = el.getBoundingClientRect()
     const px = (e.clientX - rect.left) / rect.width - 0.5
     const py = (e.clientY - rect.top) / rect.height - 0.5
-    setTransform(
-      `perspective(900px) rotateY(${px * 16}deg) rotateX(${-py * 16}deg) scale(1.04)`,
-    )
+    el.style.transform = `perspective(900px) rotateY(${px * 16}deg) rotateX(${-py * 16}deg) scale(1.04)`
   }
-
   return (
     <div
       ref={ref}
       onMouseMove={onMove}
-      onMouseLeave={() => setTransform('')}
+      onMouseLeave={(event) => { event.currentTarget.style.transform = '' }}
       className="relative flex flex-col items-center"
-      style={{ transform, transition: 'transform 0.25s ease-out' }}
+      style={{ transition: 'transform 0.25s ease-out' }}
     >
       {/* spinning conic ring */}
-      <div className="relative h-40 w-40 sm:h-52 sm:w-52 md:h-64 md:w-64">
+      <div className="portrait relative h-40 w-40 sm:h-52 sm:w-52 min-[960px]:h-64 min-[960px]:w-64">
         <div
           className="absolute -inset-2 rounded-full opacity-70"
           style={{
-            background:
-              'conic-gradient(#00ffc8 0%, #00b4ff 30%, #7b5ea7 60%, #ff6b9d 80%, #00ffc8 100%)',
+            background: 'var(--portrait-ring)',
             animation: 'spinRing 8s linear infinite',
           }}
         />
         <div className="absolute -inset-1 rounded-full bg-background" />
-        <div className="absolute inset-0 overflow-hidden rounded-full border-2 border-aurora/20 shadow-[0_20px_60px_rgba(0,0,0,0.8),0_0_80px_rgba(0,255,200,0.12)]">
+        <div className="absolute inset-0 overflow-hidden rounded-full border-2 border-aurora/20 shadow-[var(--portrait-shadow)]">
           <Image
             src={profile.heroImage || '/placeholder.svg'}
             alt={profile.name}
@@ -55,70 +48,42 @@ function TiltCard() {
     </div>
   )
 }
-
 export function Hero() {
   return (
-    <section className="relative flex min-h-svh flex-col justify-end overflow-hidden">
+    <section className="hero relative flex min-h-svh flex-col justify-end overflow-hidden">
       {/* Welcome zone */}
-      <div className="flex flex-1 flex-col items-center justify-center px-6 pb-8 pt-32 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+      <div className="hero-intro flex flex-1 flex-col items-center justify-center px-6 pb-8 pt-32 text-center">
+        <div
           className="mb-6 flex items-center justify-center gap-4 font-mono text-[0.7rem] uppercase tracking-[0.3em] text-aurora sm:tracking-[0.5em] sm:text-[0.78rem]"
         >
           <span className="hidden h-px w-8 bg-gradient-to-r from-transparent to-aurora sm:block" />
           Welcome to my Portfolio
           <span className="hidden h-px w-8 bg-gradient-to-l from-transparent to-aurora sm:block" />
-        </motion.div>
-
-         <motion.h1
-  initial={{ opacity: 0, y: -20 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 1, delay: 0.4 }}
-  className="max-w-3xl px-2 text-balance font-serif text-[1.65rem] font-normal leading-tight text-[rgba(220,235,255,0.78)] sm:text-5xl lg:text-6xl"
->
-  I let my{' '}
-  <span className="text-gradient-animate font-bold">work do the talking.</span>
-</motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.7 }}
+        </div>
+        <h1
+          className="max-w-3xl px-2 text-balance font-serif text-[1.65rem] font-normal leading-tight text-[var(--headline)] sm:text-5xl lg:text-6xl"
+        >
+          I let my{' '}
+          <span className="text-gradient-animate font-bold">
+            work <span className="hero-emphasis">do the talking.</span>
+          </span>
+        </h1>
+        <p
           className="mt-6 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground"
         >
           Focused on clean interfaces, solid backends, and{' '}
-          <strong className="font-medium text-[rgba(220,235,255,0.9)]">
+          <strong className="font-medium text-[var(--emphasis)]">
             secure, production-ready delivery.
           </strong>
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-          className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-aurora/20 bg-aurora/5 px-5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.3em] text-aurora backdrop-blur-md"
-        >
-          <span
-            className="h-1.5 w-1.5 rounded-full bg-aurora shadow-[0_0_8px_#00ffc8]"
-            style={{ animation: 'pulseDot 2s ease-in-out infinite' }}
-          />
-          A collection of websites &amp; projects I built
-        </motion.div>
+        </p>
       </div>
-
       {/* Bottom strip */}
-      <div className="relative px-4 pb-10 sm:px-6 sm:pb-12 md:px-12">
+      <div className="hero-signature relative px-4 pb-10 sm:px-6 sm:pb-12 min-[960px]:px-12">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-8 h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
-          <div className="flex flex-col items-center gap-8 md:flex-row md:items-end md:justify-between md:gap-10">
+          <div className="signature-content flex flex-col items-center gap-8 min-[960px]:flex-row min-[960px]:items-end min-[960px]:justify-between min-[960px]:gap-10">
             {/* Name */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 1 }}
-              className="order-2 flex-1 text-center md:order-1 md:text-left"
+            <div
+              className="order-2 flex-1 text-center min-[960px]:order-1 min-[960px]:text-left"
             >
               <div className="mb-2 font-mono text-[0.7rem] uppercase tracking-[0.4em] text-muted-foreground">
                 {profile.role}
@@ -128,7 +93,7 @@ export function Hero() {
                 <br />
                 Amantiad
               </div>
-              <div className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
+              <div className="hero-roles mt-4 flex flex-wrap justify-center gap-2 min-[960px]:justify-start">
                 {roleTags.map((t) => (
                   <span
                     key={t}
@@ -138,24 +103,16 @@ export function Hero() {
                   </span>
                 ))}
               </div>
-            </motion.div>
-
+            </div>
             {/* Photo */}
-            <motion.div
-              initial={{ opacity: 0, y: 60, scale: 0.92 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 1.2, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="order-1 flex-shrink-0 md:order-2"
+            <div
+              className="order-1 flex-shrink-0 min-[960px]:order-2"
             >
               <TiltCard />
-            </motion.div>
-
+            </div>
             {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 1.2 }}
-              className="order-3 flex flex-1 flex-col items-center gap-3 md:items-end"
+            <div
+              className="hero-actions order-3 flex flex-1 flex-col items-center gap-3 min-[960px]:items-end"
             >
               <Link
                 href="/projects"
@@ -171,7 +128,7 @@ export function Hero() {
                 <Mail size={14} />
                 Get in Touch
               </Link>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
+import { ThemeSwitch } from './theme'
 import { Menu, X } from 'lucide-react'
 
 const links = [
@@ -14,7 +15,6 @@ const links = [
   { href: '/experience', label: 'Experience' },
   { href: '/contact', label: 'Contact' },
 ]
-
 export function Navbar() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
@@ -30,20 +30,20 @@ export function Navbar() {
   useEffect(() => {
     setOpen(false)
   }, [pathname])
-
   return (
     <header
+      data-over-sky={pathname === '/' && !scrolled && !open ? '' : undefined}
       className={cn(
         'fixed inset-x-0 top-0 z-[500] transition-all duration-500',
         scrolled || open
-          ? 'border-b border-border bg-[rgba(4,6,26,0.92)] backdrop-blur-2xl'
+          ? 'border-b border-border bg-[var(--nav-surface)] backdrop-blur-2xl'
           : 'border-b border-transparent',
       )}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 md:px-12">
         <Link
           href="/"
-          className="group flex items-center gap-2.5"
+          className="group flex shrink-0 items-center gap-2.5"
         >
           <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-[#15082e] ring-1 ring-[#7C3AED]/40 transition-all duration-300 group-hover:ring-[#A855F7]/70">
             <Image
@@ -59,15 +59,15 @@ export function Navbar() {
             Who is Zircon?
           </span>
         </Link>
-
         {/* Desktop */}
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-6 min-[960px]:flex lg:gap-8">
           {links.map((l) => {
             const active = pathname === l.href
             return (
               <li key={l.href}>
                 <Link
                   href={l.href}
+                  aria-current={active ? 'page' : undefined}
                   className={cn(
                     'relative font-mono text-[0.75rem] uppercase tracking-[0.35em] transition-colors',
                     active
@@ -87,22 +87,23 @@ export function Navbar() {
             )
           })}
         </ul>
-
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setOpen((o) => !o)}
-          className="flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground md:hidden"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        <div className="flex items-center gap-2.5">
+          <ThemeSwitch />
+          <button
+            onClick={() => setOpen((o) => !o)}
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground min-[960px]:hidden"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </nav>
-
       {/* Mobile menu */}
       <div
+        inert={!open}
         className={cn(
-          'overflow-hidden border-t border-border bg-[rgba(4,6,26,0.95)] backdrop-blur-2xl transition-[max-height] duration-400 md:hidden',
+          'overflow-hidden border-t border-border bg-[var(--nav-surface)] backdrop-blur-2xl transition-[max-height] duration-400 min-[960px]:hidden',
           open ? 'max-h-[420px]' : 'max-h-0 border-t-transparent',
         )}
       >
@@ -113,6 +114,7 @@ export function Navbar() {
               <li key={l.href}>
                 <Link
                   href={l.href}
+                  aria-current={active ? 'page' : undefined}
                   className={cn(
                     'block rounded-md px-3 py-3 font-mono text-xs uppercase tracking-[0.3em] transition-colors',
                     active

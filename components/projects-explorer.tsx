@@ -1,6 +1,5 @@
 'use client'
 
-import { useMemo } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { ProjectCard } from '@/components/project-card'
 import type { Project, ProjectCategory } from '@/lib/portfolio-data'
@@ -8,23 +7,25 @@ import type { Project, ProjectCategory } from '@/lib/portfolio-data'
 type Filter = 'all' | ProjectCategory
 
 const tabs: { id: Filter; label: string }[] = [
-  { id: 'all', label: 'All Project' },
-  { id: 'pure-code', label: 'Pure Code' },
-  { id: 'wordpress', label: 'WordPress' },
+  { id: 'all', label: 'All Projects' },
+  { id: 'pure-code', label: 'Business' },
   { id: 'system-admin', label: 'System & Admin' },
+  { id: 'sample', label: 'Sample' },
 ]
-
-const emptyCopy: Record<Exclude<Filter, 'all'>, string> = {
-  'pure-code': 'Hand-coded builds are on the way — check back soon.',
-  wordpress: 'WordPress projects are coming soon.',
-  'system-admin': 'Systems and admin tools are coming soon.',
+function ProjectGrid({ items }: { items: Project[] }) {
+  return (
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {items.map((project, index) => (
+        <ProjectCard key={project.index} project={project} index={index} />
+      ))}
+    </div>
+  )
 }
 
 export function ProjectsExplorer({ projects }: { projects: Project[] }) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
-
   const trackParam = searchParams.get('track')
   const active: Filter = tabs.some((t) => t.id === trackParam)
     ? (trackParam as Filter)
@@ -38,19 +39,10 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false })
   }
 
-  const counts = useMemo(() => {
-    const base = { all: projects.length } as Record<Filter, number>
-    for (const tab of tabs) {
-      if (tab.id === 'all') continue
-      base[tab.id] = projects.filter((p) => p.category === tab.id).length
-    }
-    return base
-  }, [projects])
-
-  const filtered = useMemo(
-    () => (active === 'all' ? projects : projects.filter((p) => p.category === active)),
-    [active, projects],
+  const work = projects.filter((project) =>
+    active === 'all' ? project.category !== 'sample' : project.category === active,
   )
+  const samples = projects.filter((project) => project.category === 'sample')
 
   return (
     <>
@@ -78,28 +70,21 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
                   isActive ? 'bg-aurora/25 text-aurora' : 'bg-white/[0.05] text-muted-foreground',
                 ].join(' ')}
               >
-                {counts[tab.id]}
+                {tab.id === 'all' ? projects.length : projects.filter((p) => p.category === tab.id).length}
               </span>
             </button>
           )
         })}
       </div>
-
-      {filtered.length > 0 ? (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((p, i) => (
-            <ProjectCard key={p.name} project={p} index={i} />
-          ))}
-        </div>
-      ) : (
-        <div className="rounded-2xl glass px-6 py-16 text-center">
-          <p className="font-mono text-[0.7rem] uppercase tracking-[0.3em] text-aurora">
-            {tabs.find((t) => t.id === active)?.label}
+      {active !== 'sample' && <ProjectGrid items={work} />}
+      {(active === 'all' || active === 'sample') && (
+        <section aria-labelledby="sample-heading" className={active === 'all' ? 'mt-16 border-t border-border pt-12' : ''}>
+          <h2 id="sample-heading" className="font-serif text-4xl text-gradient">Sample projects</h2>
+          <p className="mb-8 mt-3 text-muted-foreground">
+            I built these independent demos to explore layouts, interactions and different types of websites.
           </p>
-          <p className="mx-auto mt-3 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground">
-            {active !== 'all' ? emptyCopy[active] : ''}
-          </p>
-        </div>
+          <ProjectGrid items={samples} />
+        </section>
       )}
     </>
   )

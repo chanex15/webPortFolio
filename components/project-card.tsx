@@ -2,18 +2,13 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { Reveal } from './reveal'
 import { ArrowUpRight } from 'lucide-react'
 import type { Project } from '@/lib/portfolio-data'
-
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, delay: (index % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="group glass overflow-hidden rounded-2xl"
+    <Reveal as="article" delay={(index % 3) * .06}
+      className="project-card group glass overflow-hidden rounded-2xl"
     >
       {/* Browser frame */}
       <div className="border-b border-border">
@@ -37,7 +32,6 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           </Link>
         </div>
       </div>
-
       {/* Screenshot */}
       <Link
         href={project.url}
@@ -49,17 +43,16 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           src={project.image || '/placeholder.svg'}
           alt={`${project.name} screenshot`}
           fill
-          sizes="(max-width: 768px) 100vw, 33vw"
+          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1280px) 33vw, 380px"
           className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 flex items-center justify-center bg-[rgba(4,6,26,0.6)] opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
           <span className="inline-flex items-center gap-2 rounded-md bg-gradient-to-br from-aurora to-aurora-blue px-5 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.25em] text-primary-foreground">
             <ArrowUpRight size={14} />
-            Open Live Site
+            {project.category === 'sample' ? 'Open Sample' : 'Open Live Site'}
           </span>
         </div>
       </Link>
-
       {/* Meta */}
       <div className="flex gap-4 p-5">
         <div className="font-serif text-2xl font-bold text-gradient">{project.index}</div>
@@ -80,6 +73,6 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           </div>
         </div>
       </div>
-    </motion.article>
+    </Reveal>
   )
 }

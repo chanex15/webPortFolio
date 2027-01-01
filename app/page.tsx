@@ -6,7 +6,6 @@ import { SectionHeading } from '@/components/section-heading'
 import { Reveal } from '@/components/reveal'
 import { projects } from '@/lib/portfolio-data'
 import { ArrowRight, User, FolderGit2, Briefcase } from 'lucide-react'
-
 const quickLinks = [
   {
     href: '/about',
@@ -27,12 +26,10 @@ const quickLinks = [
     desc: 'My journey, timeline, and core competencies.',
   },
 ]
-
 export default function HomePage() {
   return (
     <>
       <Hero />
-
       {/* Featured projects teaser */}
       <section className="px-4 py-20 sm:px-6 sm:py-24 md:px-12">
         <div className="mx-auto max-w-7xl">
@@ -45,7 +42,7 @@ export default function HomePage() {
             />
           </Reveal>
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.slice(0, 3).map((p, i) => (
+            {projects.filter((project) => project.category !== 'sample').slice(0, 3).map((p, i) => (
               <ProjectCard key={p.name} project={p} index={i} />
             ))}
           </div>
@@ -60,7 +57,6 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
-
       {/* Quick navigation */}
       <section className="px-4 py-20 sm:px-6 sm:py-24 md:px-12">
         <div className="mx-auto max-w-7xl">
@@ -91,7 +87,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
       <Footer />
     </>
   )
