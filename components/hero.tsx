@@ -1,11 +1,13 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { profile, roleTags } from '@/lib/portfolio-data'
+import { roleTags } from '@/lib/portfolio-data'
+import type { Profile } from '@/lib/portfolio-data'
 import { ArrowRight, Mail } from 'lucide-react'
 
-export function Hero() {
+export function Hero({ profile }: { profile: Profile }) {
   return (
     <section className="relative flex min-h-svh flex-col justify-end overflow-hidden">
       <div className="flex flex-1 flex-col items-center justify-center px-6 pb-8 pt-32 text-center">
@@ -51,7 +53,7 @@ export function Hero() {
             className="h-1.5 w-1.5 rounded-full bg-aurora shadow-[0_0_8px_#00ffc8]"
             style={{ animation: 'pulseDot 2s ease-in-out infinite' }}
           />
-          A portfolio, ready for its first projects
+          A collection of websites &amp; projects I built
         </motion.div>
       </div>
 
@@ -81,6 +83,24 @@ export function Hero() {
                     {tag}
                   </span>
                 ))}
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.9, delay: 0.7 }}
+              className="shrink-0"
+            >
+              <div className="relative h-28 w-28 overflow-hidden rounded-full border-2 border-aurora/35 bg-card shadow-xl sm:h-36 sm:w-36">
+                <Image
+                  src={profile.heroImage}
+                  alt={`Portrait of ${profile.name}`}
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 112px, 144px"
+                  className="object-cover object-top"
+                />
               </div>
             </motion.div>
 

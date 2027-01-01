@@ -9,7 +9,26 @@ export const profile = {
   gradYear: '2025-2026',
   school: 'USTP — Southern Philippines',
   goal: 'Web dev & IT support',
+  github: 'https://github.com/chanex15',
+  githubHandle: 'github.com/chanex15',
+  facebook: 'https://www.facebook.com/chris.tian.39265/',
+  linkedin: 'https://www.linkedin.com/in/christian-paul-amantiad-60107b36b/',
+  jobstreet: 'https://ph.jobstreet.com/profiles/christianpaul-amantiad-dcr0zJ4NrW',
+  telegram: 'https://web.telegram.org/a/#5206886094',
+  email: 'Christianamantiad122@gmail.com',
+  heroImage: '/portfolio/me2.jpg',
+  aboutImage: '/portfolio/me2.jpg',
+  resume: '/christian-paul-amantiad-resume.pdf',
   tagline: 'Building fast, user-centered websites from concept to deployment.',
+}
+
+export type Profile = typeof profile
+
+export type GalleryItem = {
+  title: string
+  caption: string
+  image: string
+  order: number
 }
 
 export const roleTags = ['Web Dev', 'UI / UX', 'Programmer', 'Freelancer']
@@ -43,28 +62,28 @@ export const experience = [
     period: 'March 2026',
     role: 'Project Debugging & Code Support',
     company: '2nd-Year IT Students · Bugo, Cagayan de Oro',
-    desc: 'Helped a group of students get their school point-of-sale project back on track by tracing and fixing application and database issues, and walking them through what caused each problem.',
+    desc: 'Helped a group of 2nd-year IT students from Bugo get their school POS project back on track — a cashier-style system for handling payments and balances. Traced and fixed the JavaScript and Python errors blocking their build, resolved the Firebase database issues, and walked them through what caused each problem.',
     skills: ['Debugging', 'JavaScript', 'Python', 'Firebase'],
   },
   {
     period: '2024 — Present',
     role: 'Freelance Web Developer',
     company: 'Self-Employed · Remote',
-    desc: "Designing and developing custom websites and web applications for clients across various industries. Handling everything from UI/UX design to deployment — delivering responsive, performant, and polished digital experiences tailored to each client's needs.",
+    desc: "Designing and developing custom websites and web applications for clients across various industries. Handling everything from UI/UX design to full deployment — delivering responsive, performant, and visually polished digital experiences tailored to each client's needs.",
     skills: ['HTML / CSS', 'JavaScript', 'React', 'UI / UX Design', 'Vercel'],
   },
   {
     period: '2024 — 2025',
     role: 'Front-End Developer',
     company: 'Personal Projects & Open Source',
-    desc: 'Built web tools and interactive experiences, focusing on clean code architecture, responsive design, and modern CSS techniques.',
+    desc: 'Built and shipped multiple personal projects including tools for government data, portfolio sites, and interactive web experiences. Focused on clean code architecture, responsive design, and modern CSS techniques including animations and glassmorphism aesthetics.',
     skills: ['Vanilla JS', 'CSS Animations', 'REST APIs', 'Git / GitHub'],
   },
   {
     period: '2023 — 2024',
     role: 'Web Design Enthusiast',
     company: 'Self-Taught · Cagayan de Oro',
-    desc: 'Started with self-directed learning and hands-on experimentation, building a foundation in HTML, CSS, and JavaScript alongside a strong interest in visual design.',
+    desc: 'Started the journey with self-directed learning through online resources and hands-on experimentation. Mastered HTML, CSS, and JavaScript fundamentals while developing a strong eye for design — turning passion projects into polished, production-ready websites.',
     skills: ['HTML', 'CSS', 'JavaScript', 'Figma'],
   },
 ]

@@ -4,7 +4,7 @@ import { Footer } from '@/components/footer'
 import { ProjectCard } from '@/components/project-card'
 import { SectionHeading } from '@/components/section-heading'
 import { Reveal } from '@/components/reveal'
-import { getPublishedProjects } from '@/lib/cms'
+import { getProfile, getPublishedProjects } from '@/lib/cms'
 import { ArrowRight, User, FolderGit2, Briefcase } from 'lucide-react'
 
 const quickLinks = [
@@ -29,11 +29,14 @@ const quickLinks = [
 ]
 
 export default async function HomePage() {
-  const projects = await getPublishedProjects()
+  const [projects, profile] = await Promise.all([
+    getPublishedProjects(),
+    getProfile(),
+  ])
 
   return (
     <>
-      <Hero />
+      <Hero profile={profile} />
 
       <section className="px-4 py-20 sm:px-6 sm:py-24 md:px-12">
         <div className="mx-auto max-w-7xl">

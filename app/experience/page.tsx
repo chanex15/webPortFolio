@@ -1,6 +1,8 @@
+import Image from 'next/image'
 import { Footer } from '@/components/footer'
 import { SectionHeading } from '@/components/section-heading'
 import { Reveal } from '@/components/reveal'
+import { getPublishedGallery } from '@/lib/cms'
 import { experience } from '@/lib/portfolio-data'
 
 export const metadata = {
@@ -8,7 +10,9 @@ export const metadata = {
   description: 'Experience and professional timeline.',
 }
 
-export default function ExperiencePage() {
+export default async function ExperiencePage() {
+  const galleryItems = await getPublishedGallery()
+
   return (
     <>
       <section className="px-4 pt-32 pb-20 sm:px-6 md:px-12 md:pt-36">
@@ -44,6 +48,41 @@ export default function ExperiencePage() {
           </div>
         </div>
       </section>
+
+      {galleryItems.length > 0 && (
+        <section className="px-4 py-20 sm:px-6 md:px-12">
+          <div className="mx-auto max-w-7xl">
+            <Reveal>
+              <SectionHeading center eyebrow="Milestones" title="Project" highlight="highlights" />
+            </Reveal>
+            <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {galleryItems.map((item, index) => (
+                <Reveal key={item.title} delay={(index % 3) * 0.1}>
+                  <figure className="h-full overflow-hidden rounded-2xl glass">
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <Image
+                        src={item.image}
+                        alt={`${item.title} screenshot`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover object-top transition-transform duration-700 hover:scale-105"
+                      />
+                    </div>
+                    <figcaption className="p-6">
+                      <span className="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-aurora">
+                        {String(item.order).padStart(2, '0')}
+                      </span>
+                      <h3 className="mt-2 font-serif text-lg font-bold text-foreground">{item.title}</h3>
+                      <p className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground">{item.caption}</p>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <Footer />
     </>
   )

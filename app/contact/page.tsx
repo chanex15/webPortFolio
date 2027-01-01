@@ -7,7 +7,7 @@ import { Mail, MapPin, ExternalLink } from 'lucide-react'
 
 export const metadata = {
   title: 'Contact — Christian Paul Amantiad',
-  description: 'Contact details will be added soon.',
+  description: 'Contact Christian Paul Amantiad through email and social profiles.',
 }
 
 export default async function ContactPage() {
@@ -16,6 +16,10 @@ export default async function ContactPage() {
     { label: 'GitHub', href: contact?.github },
     { label: 'LinkedIn', href: contact?.linkedin },
     { label: 'Website', href: contact?.website },
+    { label: 'Facebook', href: contact?.facebook },
+    { label: 'JobStreet', href: contact?.jobstreet },
+    { label: 'Telegram', href: contact?.telegram },
+    { label: 'Resume', href: contact?.resume },
   ].filter((item): item is { label: string; href: string } => Boolean(item.href))
   const hasDetails = Boolean(contact?.email || contact?.location || links.length)
 

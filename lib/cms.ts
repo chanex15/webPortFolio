@@ -1,5 +1,6 @@
 import { createCms } from 'v0-cms'
 import config from '@/v0-cms.config'
+import { profile } from '@/lib/portfolio-data'
 
 export const cms = createCms({ config })
 
@@ -23,4 +24,23 @@ export async function getPublishedProjects() {
         tags: entry.data.tags,
       }
     })
+}
+
+export async function getProfile() {
+  const entry = await cms.getEntry('profile', 'profile')
+  return entry?.data ?? profile
+}
+
+export async function getPublishedGallery() {
+  const entries = await cms.getEntries('gallery')
+
+  return entries
+    .filter((entry) => entry.data.status === 'published')
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((entry) => ({
+      title: entry.data.title,
+      caption: entry.data.caption,
+      image: entry.data.image,
+      order: entry.data.order,
+    }))
 }

@@ -1,26 +1,30 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { Footer } from '@/components/footer'
 import { SectionHeading } from '@/components/section-heading'
 import { Reveal } from '@/components/reveal'
-import { profile, aboutParagraphs, stats, roleTags, skillGroups } from '@/lib/portfolio-data'
-import { ArrowRight, MapPin, GraduationCap, ShieldCheck } from 'lucide-react'
+import { GitHubCalendar } from '@/components/github-calendar'
+import { getProfile } from '@/lib/cms'
+import { aboutParagraphs, stats, roleTags, skillGroups } from '@/lib/portfolio-data'
+import { ArrowRight, MapPin, GraduationCap, ShieldCheck, Download } from 'lucide-react'
 
 export const metadata = {
   title: 'About — Christian Paul Amantiad',
   description: 'Background, skills, and professional interests.',
 }
 
-const facts = [
-  { icon: MapPin, label: 'Where I’m based', value: profile.location },
-  { icon: GraduationCap, label: 'Where I studied', value: `${profile.school} · ${profile.gradYear}` },
-  { icon: ShieldCheck, label: 'What I offer', value: profile.goal },
-]
+export default async function AboutPage() {
+  const profile = await getProfile()
+  const facts = [
+    { icon: MapPin, label: 'Where I’m based', value: profile.location },
+    { icon: GraduationCap, label: 'Where I studied', value: `${profile.school} · ${profile.gradYear}` },
+    { icon: ShieldCheck, label: 'What I offer', value: profile.goal },
+  ]
 
-export default function AboutPage() {
   return (
     <>
       <section className="px-4 pt-32 pb-20 sm:px-6 md:px-12 md:pt-36">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
             <SectionHeading eyebrow="About Me" title="Driven by curiosity," highlight="grounded in discipline" />
             <div className="mt-8 space-y-5">
@@ -37,13 +41,36 @@ export default function AboutPage() {
                 </span>
               ))}
             </div>
-            <Link
-              href="/contact"
-              className="group mt-10 inline-flex items-center gap-2 rounded-md bg-aurora px-6 py-3 font-mono text-[0.7rem] uppercase tracking-[0.3em] text-primary-foreground transition-all hover:-translate-y-0.5 glow-teal"
-            >
-              Let&apos;s work together
-              <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-            </Link>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2 rounded-md bg-aurora px-6 py-3 font-mono text-[0.7rem] uppercase tracking-[0.3em] text-primary-foreground transition-all hover:-translate-y-0.5 glow-teal"
+              >
+                Let&apos;s work together
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+              </Link>
+              <a
+                href={profile.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md border border-aurora/30 px-6 py-3 font-mono text-[0.7rem] uppercase tracking-[0.3em] text-aurora transition-colors hover:border-aurora"
+              >
+                <Download size={14} />
+                Download resume
+              </a>
+            </div>
+          </Reveal>
+          <Reveal delay={0.15} className="relative mx-auto w-full max-w-md">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border bg-card">
+              <Image
+                src={profile.aboutImage}
+                alt={`Portrait of ${profile.name}`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 80vw, 35vw"
+                className="object-cover object-top"
+              />
+            </div>
           </Reveal>
         </div>
       </section>
@@ -76,6 +103,14 @@ export default function AboutPage() {
               </div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section className="px-4 py-12 sm:px-6 md:px-12">
+        <div className="mx-auto max-w-5xl">
+          <Reveal>
+            <GitHubCalendar />
+          </Reveal>
         </div>
       </section>
 
