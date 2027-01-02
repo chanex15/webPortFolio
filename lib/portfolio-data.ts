@@ -130,8 +130,8 @@ export const projects: Project[] = [
     index: '09',
     name: 'ZirconAI',
     category: 'system-admin',
-    url: 'https://zirconai.vercel.app/',
-    domain: 'zirconai.vercel.app',
+    url: 'https://zrctalk.vercel.app/',
+    domain: 'zrctalk.vercel.app',
     image: '/portfolio/zirconai.png',
     blurb:
       'An experimental AI chatbot built with Next.js — featuring natural language processing for intelligent, context-aware responses. A personal exploration of conversational AI and prompt engineering.',
